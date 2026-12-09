@@ -1,0 +1,101 @@
+jc-main {
+    --jc-base-font-size: 16px;
+    --jc-base-border-width: 1px;
+    --jc-base-border-style: solid;
+    --jc-corner: 4px;
+
+    --jc-color-red-hs: 0, 75%;
+    --jc-color-orange-hs: 40, 80%;
+    --jc-color-yellow-hs: 55, 65%;
+    --jc-color-green-hs: 120, 37.5%;
+    --jc-color-cyan-hs: 190, 70%;
+    --jc-color-blue-hs: 235, 60%;
+    --jc-color-purple-hs: 270, 60%;
+    --jc-color-gray-hs: 0, 0%;
+
+    --jc-color-primary-hs: var(--jc-color-blue-hs);
+    --jc-color-info-hs: var(--jc-color-cyan-hs);
+    --jc-color-success-hs: var(--jc-color-green-hs);
+    --jc-color-warning-hs: var(--jc-color-orange-hs);
+    --jc-color-danger-hs: var(--jc-color-red-hs);
+    --jc-color-neutral-hs: var(--jc-color-gray-hs);
+    --jc-color-royal-hs: var(--jc-color-purple-hs);
+
+    --jc-color-focus-outline: hsl(var(--jc-color-primary-hs), 60%);
+    --jc-color-placeholder-text: hsl(var(--jc-color-neutral-hs), 70%);
+    --jc-color-dark-button-text: hsl(var(--jc-color-neutral-hs), 100%);
+
+    --jc-color-l: 50%;
+    --jc-color-outline-l: 60%;
+    --jc-color-hover-l: 40%;
+    --jc-color-active-l: 30%;
+    --jc-color-text-l: 20%;
+    --jc-color-button-text-l: 100%;
+
+    --jc-color-air-l: calc(var(--jc-color-l) + 40%);
+    --jc-color-lt-l: calc(var(--jc-color-l) + 20%);
+    --jc-color-dk-l: calc(var(--jc-color-l) - 20%);
+    --jc-color-ink-l: calc(var(--jc-color-l) - 40%);
+
+    --jc-color-primary: hsl(var(--jc-color-primary-hs), var(--jc-color-l));
+    --jc-color-info: hsl(var(--jc-color-info-hs), var(--jc-color-l));
+    --jc-color-success: hsl(var(--jc-color-success-hs), var(--jc-color-l));
+    --jc-color-warning: hsl(var(--jc-color-warning-hs), var(--jc-color-l));
+    --jc-color-danger: hsl(var(--jc-color-danger-hs), var(--jc-color-l));
+    --jc-color-royal: hsl(var(--jc-color-royal-hs), var(--jc-color-l));
+    --jc-color-neutral: hsl(var(--jc-color-neutral-hs), var(--jc-color-l));
+
+    --jc-color-primary-air: hsl(var(--jc-color-primary-hs), var(--jc-color-air-l));
+    --jc-color-info-air: hsl(var(--jc-color-info-hs), var(--jc-color-air-l));
+    --jc-color-success-air: hsl(var(--jc-color-success-hs), var(--jc-color-air-l));
+    --jc-color-warning-air: hsl(var(--jc-color-warning-hs), var(--jc-color-air-l));
+    --jc-color-danger-air: hsl(var(--jc-color-danger-hs), var(--jc-color-air-l));
+    --jc-color-royal-air: hsl(var(--jc-color-royal-hs), var(--jc-color-air-l));
+    --jc-color-neutral-air: hsl(var(--jc-color-neutral-hs), var(--jc-color-air-l));
+
+    --jc-color-primary-lt: hsl(var(--jc-color-primary-hs), var(--jc-color-lt-l));
+    --jc-color-info-lt: hsl(var(--jc-color-info-hs), var(--jc-color-lt-l));
+    --jc-color-success-lt: hsl(var(--jc-color-success-hs), var(--jc-color-lt-l));
+    --jc-color-warning-lt: hsl(var(--jc-color-warning-hs), var(--jc-color-lt-l));
+    --jc-color-danger-lt: hsl(var(--jc-color-danger-hs), var(--jc-color-lt-l));
+    --jc-color-royal-lt: hsl(var(--jc-color-royal-hs), var(--jc-color-lt-l));
+    --jc-color-neutral-lt: hsl(var(--jc-color-neutral-hs), var(--jc-color-lt-l));
+
+    --jc-color-primary-dk: hsl(var(--jc-color-primary-hs), var(--jc-color-dk-l));
+    --jc-color-info-dk: hsl(var(--jc-color-info-hs), var(--jc-color-dk-l));
+    --jc-color-success-dk: hsl(var(--jc-color-success-hs), var(--jc-color-dk-l));
+    --jc-color-warning-dk: hsl(var(--jc-color-warning-hs), var(--jc-color-dk-l));
+    --jc-color-danger-dk: hsl(var(--jc-color-danger-hs), var(--jc-color-dk-l));
+    --jc-color-royal-dk: hsl(var(--jc-color-royal-hs), var(--jc-color-dk-l));
+    --jc-color-neutral-dk: hsl(var(--jc-color-neutral-hs), var(--jc-color-dk-l));
+
+    --jc-color-primary-ink: hsl(var(--jc-color-primary-hs), var(--jc-color-ink-l));
+    --jc-color-info-ink: hsl(var(--jc-color-info-hs), var(--jc-color-ink-l));
+    --jc-color-success-ink: hsl(var(--jc-color-success-hs), var(--jc-color-ink-l));
+    --jc-color-warning-ink: hsl(var(--jc-color-warning-hs), var(--jc-color-ink-l));
+    --jc-color-danger-ink: hsl(var(--jc-color-danger-hs), var(--jc-color-ink-l));
+    --jc-color-royal-ink: hsl(var(--jc-color-royal-hs), var(--jc-color-ink-l));
+    --jc-color-neutral-ink: hsl(var(--jc-color-neutral-hs), var(--jc-color-ink-l));
+
+    --jc-color-border-lt: hsl(var(--jc-color-neutral-hs), 90%);
+    --jc-color-input-group-icon: hsl(var(--jc-color-neutral-hs), 60%);
+    --jc-color-input-border: hsl(var(--jc-color-neutral-hs), 80%);
+
+    --jc-color-header-background: hsl(var(--jc-color-primary-hs), 20%);
+    --jc-color-header-color: hsl(var(--jc-color-neutral-hs), 100%);
+    --jc-color-header-user-account: var(--jc-color-primary);
+
+    --jc-color-background: hsl(var(--jc-color-primary-hs), 97%);
+
+    --jc-color-interactable-bg: white;
+    --jc-color-interactable-text: var(--jc-color-neutral-dk);
+    --jc-color-interactable-border: var(--jc-color-input-border);
+
+    --jc-color-interactable-bg-disabled: hsl(var(--jc-color-neutral-hs), 95%);
+    --jc-color-interactable-text-disabled: var(--jc-color-neutral-lt);
+
+    *[data-disabled] {
+        --jc-color-interactable-bg: var(--jc-color-interactable-bg-disabled);
+        --jc-color-interactable-text: var(--jc-color-interactable-text-disabled);
+    }
+}

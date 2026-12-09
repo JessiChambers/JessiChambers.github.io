@@ -1,0 +1,25 @@
+jc-main {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    font-family: system-ui, sans-serif;
+    font-size: var(--jc-base-font-size);
+    line-height: 1.5;
+
+    color: var(--jc-color-neutral-ink);
+    background-color: var(--jc-color-background);
+
+    box-sizing: border-box;
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    :where(button, input, select, textarea) {
+        font: inherit;
+    }
+}

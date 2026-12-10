@@ -8,28 +8,18 @@ jc-main {
         min-height: 4rem;
         padding: 0.5rem clamp(1rem, 4vw, 3rem);
 
-        /* background-color: hsl(var(--jc-color-royal-hs), 99%);
-         */
         background-color: white;
         border-bottom: 1px solid var(--jc-color-border-lt);
-
-        a {
-            color: inherit;
-            text-decoration: none;
-
-            &:focus-visible {
-                outline: 2px solid var(--jc-color-focus-outline);
-                outline-offset: 4px;
-            }
-        }
 
         .showcase-logo {
             display: inline-flex;
             align-items: center;
             justify-content: center;
 
+            box-sizing: content-box;
             width: 2.5rem;
             height: 2.5rem;
+            padding: 0.25em;
 
             color: var(--jc-color-royal);
             font-family: Georgia, serif;
@@ -41,21 +31,11 @@ jc-main {
             display: flex;
             align-items: center;
             gap: clamp(1rem, 3vw, 2rem);
+        }
 
-            a {
-                padding: 0.5em 0.75em;
-                border-radius: var(--jc-corner);
-
-                &:hover {
-                    color: var(--jc-color-primary-dk);
-                    background-color: var(--jc-color-primary-air);
-                }
-            }
-
-            :where(.header-button) {
-                background-color: transparent;
-                border-color: transparent;
-            }
+        :where(.header-button) {
+            background-color: transparent;
+            border-color: transparent;
         }
     }
 }

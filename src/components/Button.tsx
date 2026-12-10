@@ -1,6 +1,5 @@
 import type { ComponentPropsWithoutRef } from "react";
 import type { VariantProps } from "../styles/variants";
-import "../styles/Button.css";
 
 export interface ButtonProps
     extends ComponentPropsWithoutRef<"button">, VariantProps {}

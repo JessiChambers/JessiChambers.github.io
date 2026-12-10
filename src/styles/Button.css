@@ -15,6 +15,8 @@ jc-main {
         background-color: var(--jc-variant-bg-color);
         border-color: var(--jc-variant-border-color);
 
+        text-decoration: none;
+
         cursor: pointer;
 
         &:hover:not(:disabled) {

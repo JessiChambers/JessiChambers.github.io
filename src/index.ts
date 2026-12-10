@@ -1,4 +1,4 @@
-export { Button } from "./components/Button";
-export type { ButtonProps } from "./components/Button";
+export { Button, type ButtonProps } from "./components/Button";
+export { Link, type LinkProps } from "./components/Link";
 
 export type * from "./styles/variants";

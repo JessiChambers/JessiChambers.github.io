@@ -21,7 +21,7 @@ jc-main {
     --jc-color-neutral-hs: var(--jc-color-gray-hs);
     --jc-color-royal-hs: var(--jc-color-purple-hs);
 
-    --jc-color-focus-outline: hsl(var(--jc-color-primary-hs), 60%);
+    --jc-color-focus-outline: hsl(var(--jc-color-royal-hs), 60%);
     --jc-color-placeholder-text: hsl(var(--jc-color-neutral-hs), 70%);
     --jc-color-dark-button-text: hsl(var(--jc-color-neutral-hs), 100%);
 

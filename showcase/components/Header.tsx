@@ -1,10 +1,11 @@
-import { Button } from "../../src";
+import { Button, Link } from "../../src";
 
 export function Header() {
     return (
         <header className="showcase-header">
-            <a
-                className="showcase-logo"
+            <Link
+                className="showcase-logo header-button"
+                variant="royal-air"
                 href="#/"
                 aria-label="Jessica Chambers — Home"
             >
@@ -17,11 +18,19 @@ export function Header() {
                         stroke-linejoin="round"
                     />
                 </svg>
-            </a>
+            </Link>
 
             <nav aria-label="Main navigation">
-                <Button className="header-button" variant="royal-air">Demos</Button>
-                <Button className="header-button" variant="royal-air">About</Button>
+                <Link
+                    href="#/demos"
+                    className="header-button"
+                    variant="royal-air"
+                >Demos</Link>
+                <Link
+                    href="#/about"
+                    className="header-button"
+                    variant="royal-air"
+                >About</Link>
             </nav>
         </header>
     );

@@ -1,4 +1,4 @@
-import { Button } from "../../src";
+import { Link } from "../../src";
 
 export function Landing() {
     return (
@@ -42,7 +42,13 @@ export function Landing() {
                         </div>
                     </div>
                 </div>
-                <Button variant="royal" appearance="invert" edge="solid" corner="pill">Demos</Button>
+                <Link
+                    href="#/demos"
+                    variant="royal"
+                    appearance="invert"
+                    edge="solid"
+                    corner="pill"
+                >Demos</Link>
             </div>
         </div>
     );

@@ -1,6 +1,4 @@
-@import "../src/styles/variables.css";
-@import "../src/styles/base.css";
-@import "../src/styles/variants.css";
+@import "../src/styles/styles.css";
 
 html,
 body,

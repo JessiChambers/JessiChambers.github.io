@@ -1,5 +1,4 @@
 import { Button } from "../../src";
-import { Footer } from "./Footer";
 
 export function Landing() {
     return (

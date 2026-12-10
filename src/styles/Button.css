@@ -1,0 +1,36 @@
+jc-main {
+    :where(.jc-button) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5em;
+
+        padding: 0.5em 1em;
+
+        border-width: var(--jc-variant-border-width);
+        border-style: var(--jc-variant-border-style);
+        border-radius: var(--jc-corner);
+
+        color: var(--jc-variant-text-color);
+        background-color: var(--jc-variant-bg-color);
+        border-color: var(--jc-variant-border-color);
+
+        cursor: pointer;
+
+        &:hover:not(:disabled) {
+            background-color: var(--jc-variant-bg-hover-color);
+        }
+
+        &:active:not(:disabled) {
+            background-color: var(--jc-variant-bg-active-color);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--jc-color-focus-outline);
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+        }
+    }
+}

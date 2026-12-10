@@ -1,5 +1,5 @@
 jc-main {
-    --jc-border-width: var(--jc-base-border-width);
+    --jc-variant-border-width: var(--jc-base-border-width);
     --jc-variant-border-style: var(--jc-base-border-style);
 
     [data-edge="none"] { --jc-variant-border-style: none; }
@@ -83,7 +83,7 @@ jc-main {
 
     [data-edge="heavy"] {
         --jc-variant-border-style: solid;
-        --jc-border-width: calc(var(--jc-base-border-width) * 2);
+        --jc-variant-border-width: calc(var(--jc-base-border-width) * 2);
     }
 
     [data-weight="normal"] {

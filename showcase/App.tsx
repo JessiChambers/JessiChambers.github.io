@@ -1,20 +1,14 @@
-import { Button } from "../src";
+import { Header } from "./components/Header";
 import "./App.css";
+import { Landing } from "./components/Landing";
+import { Footer } from "./components/Footer";
 
 function App() {
     return (
         <jc-main>
-            <h1>UI Engineering Portfolio</h1>
-
-            <Button>Default</Button>
-            <Button variant="success">Success</Button>
-            <Button variant="danger-air">Danger Air</Button>
-            <Button appearance="invert">Invert</Button>
-            <Button appearance="text">Text</Button>
-            <Button corner="pill">Pill</Button>
-            <Button edge="dashed">Dashed</Button>
-            <Button size="x-large">Large</Button>
-            <Button disabled>Disabled</Button>
+            <Header />
+            <Landing /> 
+            <Footer />
         </jc-main>
     );
 }

@@ -1,16 +1,17 @@
 jc-main {
-    display: block;
+    display: flex;
+    flex-direction: column;
     width: 100%;
     height: 100%;
     overflow: hidden;
-    padding: 0.5em;
 
     font-family: system-ui, sans-serif;
     font-size: var(--jc-base-font-size);
     line-height: 1.5;
 
     color: var(--jc-color-neutral-ink);
-    background-color: var(--jc-color-background);
+    /* background-color: var(--jc-color-background); */
+    background-color: hsl(var(--jc-color-royal-hs), 97%);
 
     box-sizing: border-box;
 

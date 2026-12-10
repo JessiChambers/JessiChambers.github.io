@@ -1,35 +1,46 @@
 jc-main {
     .landing {
         display: flex;
-        flex-direction: column;
         width: 100%;
         flex: 1;
-        justify-content: center;
+        padding: 1em;
+        overflow-y: auto;
+    }
+
+    .landing-content {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
         align-items: center;
         gap: 3em;
+        margin: auto;
     }
     
     .hero-group {
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        /* justify-content: center; */
         align-items: center;
         gap: 0.5em;
     }
 
     .hero-name {
+        display: flex;
         width: fit-content;
         font-weight: 300;
         color: var(--jc-color-royal);
         line-height: 1;
         font-size: xxx-large;
         margin: 0;
+        flex-wrap: wrap;
+        justify-content: center;
 
         .hero-word {
             display: inline-flex;
             align-items: baseline;
             white-space: nowrap;
             letter-spacing: 0.15em;
+            margin-top: auto;
 
             &:first-child .hero-initial {
                 height: 1.4em;

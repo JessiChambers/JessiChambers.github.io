@@ -1,3 +1,15 @@
 @import "./styles/Header.css";
 @import "./styles/Landing.css";
+@import "./styles/Demos.css";
 @import "./styles/Footer.css";
+
+jc-main {
+    .router-content {
+        container: routerContent / inline-size;
+        display: flex;
+        flex: 1;
+        min-height: 0;
+        min-width: 0;
+        overflow: hidden;
+    }
+}

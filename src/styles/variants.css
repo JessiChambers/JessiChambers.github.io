@@ -39,7 +39,7 @@ jc-main {
 
     [data-variant$="-air"] {
         --jc-variant-bg-l: calc(var(--jc-variant-l) + 40%);
-        --jc-variant-text-l: calc(var(--jc-variant-l) - 60%);
+        --jc-variant-text-l: calc(var(--jc-variant-l) - 20%);
     }
 
     [data-variant$="-lt"] {

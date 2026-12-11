@@ -10,7 +10,6 @@ jc-main {
     line-height: 1.5;
 
     color: var(--jc-color-neutral-ink);
-    /* background-color: var(--jc-color-background); */
     background-color: hsl(var(--jc-color-royal-hs), 97%);
 
     box-sizing: border-box;
@@ -30,6 +29,42 @@ jc-main {
 
         [data-disabled] {
             opacity: 1;
+        }
+    }
+
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--jc-color-royal-lt) transparent;
+    }
+
+    @supports selector(::-webkit-scrollbar) {
+        * {
+            scrollbar-width: auto;
+            scrollbar-color: auto;
+
+            &::-webkit-scrollbar {
+                width: 8px;
+                height: 8px;
+            }
+
+            &::-webkit-scrollbar-track {
+                background: transparent;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                background: var(--jc-color-royal-lt);
+                border-radius: 4px;
+            }
+
+            &::-webkit-scrollbar-button {
+                display: none;
+                width: 0;
+                height: 0;
+            }
+
+            &::-webkit-scrollbar-corner {
+                background: transparent;
+            }
         }
     }
 }

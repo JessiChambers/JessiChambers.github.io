@@ -2,7 +2,7 @@ jc-main {
     .landing {
         display: flex;
         width: 100%;
-        flex: 1;
+        height: 100%;
         padding: 1em;
         overflow-y: auto;
     }

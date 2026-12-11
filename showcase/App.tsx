@@ -4,9 +4,7 @@ import { Landing } from "./components/Landing";
 import { Footer } from "./components/Footer";
 import { Navigate, Route, Routes } from "react-router";
 import { Demos } from "./components/Demos";
-import { DemoPage } from "./components/DemoPage";
 import { ColorSystem } from "./pages/color-system/ColorSystem";
-import { Button } from "../src";
 import { Sandbox } from "./components/Sandbox";
 
 function App() {

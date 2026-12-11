@@ -1,4 +1,4 @@
-import { Button, Link } from "../../src";
+import { Link } from "../../src";
 
 export function Footer() {
     return (

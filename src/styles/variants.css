@@ -26,8 +26,8 @@ jc-main {
 
         --jc-variant-text-l: calc(var(--jc-variant-l) + 45%);
         --jc-variant-bg-l: var(--jc-variant-l);
-        --jc-variant-bg-hover-l: calc(var(--jc-variant-bg-l) - 10%);
-        --jc-variant-bg-active-l: calc(var(--jc-variant-bg-l) - 20%);
+        --jc-variant-bg-hover-l: calc(var(--jc-variant-bg-l) - 5%);
+        --jc-variant-bg-active-l: calc(var(--jc-variant-bg-l) - 10%);
 
         --jc-variant-text-color: hsl(var(--jc-variant-hs), var(--jc-variant-text-l));
         --jc-variant-bg-color: hsl(var(--jc-variant-hs), var(--jc-variant-bg-l));
@@ -66,8 +66,8 @@ jc-main {
     [data-appearance="invert"] {
         --jc-variant-bg-color: hsl(var(--jc-variant-hs), calc(var(--jc-variant-bg-l) + 30%));
         --jc-variant-text-color: hsl(var(--jc-variant-hs), calc(var(--jc-variant-bg-l) - 20%));
-        --jc-variant-bg-hover-color: hsl(var(--jc-variant-hs), calc(var(--jc-variant-bg-l) + 20%));
-        --jc-variant-bg-active-color: hsl(var(--jc-variant-hs), calc(var(--jc-variant-bg-l) + 10%));
+        --jc-variant-bg-hover-color: hsl(var(--jc-variant-hs), calc(var(--jc-variant-bg-l) + 35%));
+        --jc-variant-bg-active-color: hsl(var(--jc-variant-hs), calc(var(--jc-variant-bg-l) + 40%));
     }
 
     [data-appearance="text"] {

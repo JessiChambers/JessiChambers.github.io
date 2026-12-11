@@ -1,0 +1,76 @@
+jc-main {
+    .color-system {
+        container: colorSystem / inline-size;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .semantic-palette {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+
+        padding: 1rem;
+        background-color: var(--jc-color-interactable-bg);
+        border: var(--jc-base-border-width) solid
+            var(--jc-color-border-lt);
+        border-radius: var(--jc-corner);
+    }
+
+    .semantic-palette-row,
+    .semantic-palette-header-row {
+        display: grid;
+        grid-template-columns: 6rem minmax(0, 1fr);
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .semantic-palette-label,
+    .semantic-palette-label-placeholder {
+        font-weight: 500;
+        text-transform: capitalize;
+    }
+
+    .semantic-palette-tones,
+    .semantic-palette-tone-headers {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.5rem;
+        text-align: center;
+    }
+
+    .semantic-swatch {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        text-align: center;
+        font-size: small;
+        min-width: 0;
+    }
+
+    .semantic-swatch-color {
+        height: 3rem;
+        border-radius: var(--jc-corner);
+    }
+
+    @container colorSystem (max-width: 500px) {
+        .semantic-palette-row,
+        .semantic-palette-header-row {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0.5rem;
+        }
+
+        .semantic-palette-label,
+        .semantic-palette-label-placeholder {
+            order: 2;
+        }
+
+        .semantic-palette-tones {
+            gap: 0.25rem;
+        }
+
+        .semantic-swatch {
+            font-size: x-small;
+        }
+    }
+}

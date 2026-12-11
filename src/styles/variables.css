@@ -33,8 +33,10 @@ jc-main {
     --jc-color-button-text-l: 100%;
 
     --jc-color-air-l: calc(var(--jc-color-l) + 40%);
-    --jc-color-lt-l: calc(var(--jc-color-l) + 20%);
-    --jc-color-dk-l: calc(var(--jc-color-l) - 20%);
+    --jc-color-pale-l: calc(var(--jc-color-l) + 27%);
+    --jc-color-lt-l: calc(var(--jc-color-l) + 14%);
+    --jc-color-dk-l: calc(var(--jc-color-l) - 14%);
+    --jc-color-deep-l: calc(var(--jc-color-l) - 27%);
     --jc-color-ink-l: calc(var(--jc-color-l) - 40%);
 
     --jc-color-primary: hsl(var(--jc-color-primary-hs), var(--jc-color-l));
@@ -53,6 +55,14 @@ jc-main {
     --jc-color-royal-air: hsl(var(--jc-color-royal-hs), var(--jc-color-air-l));
     --jc-color-neutral-air: hsl(var(--jc-color-neutral-hs), var(--jc-color-air-l));
 
+    --jc-color-primary-pale: hsl(var(--jc-color-primary-hs), var(--jc-color-pale-l));
+    --jc-color-info-pale: hsl(var(--jc-color-info-hs), var(--jc-color-pale-l));
+    --jc-color-success-pale: hsl(var(--jc-color-success-hs), var(--jc-color-pale-l));
+    --jc-color-warning-pale: hsl(var(--jc-color-warning-hs), var(--jc-color-pale-l));
+    --jc-color-danger-pale: hsl(var(--jc-color-danger-hs), var(--jc-color-pale-l));
+    --jc-color-royal-pale: hsl(var(--jc-color-royal-hs), var(--jc-color-pale-l));
+    --jc-color-neutral-pale: hsl(var(--jc-color-neutral-hs), var(--jc-color-pale-l));
+
     --jc-color-primary-lt: hsl(var(--jc-color-primary-hs), var(--jc-color-lt-l));
     --jc-color-info-lt: hsl(var(--jc-color-info-hs), var(--jc-color-lt-l));
     --jc-color-success-lt: hsl(var(--jc-color-success-hs), var(--jc-color-lt-l));
@@ -68,6 +78,14 @@ jc-main {
     --jc-color-danger-dk: hsl(var(--jc-color-danger-hs), var(--jc-color-dk-l));
     --jc-color-royal-dk: hsl(var(--jc-color-royal-hs), var(--jc-color-dk-l));
     --jc-color-neutral-dk: hsl(var(--jc-color-neutral-hs), var(--jc-color-dk-l));
+
+    --jc-color-primary-deep: hsl(var(--jc-color-primary-hs), var(--jc-color-deep-l));
+    --jc-color-info-deep: hsl(var(--jc-color-info-hs), var(--jc-color-deep-l));
+    --jc-color-success-deep: hsl(var(--jc-color-success-hs), var(--jc-color-deep-l));
+    --jc-color-warning-deep: hsl(var(--jc-color-warning-hs), var(--jc-color-deep-l));
+    --jc-color-danger-deep: hsl(var(--jc-color-danger-hs), var(--jc-color-deep-l));
+    --jc-color-royal-deep: hsl(var(--jc-color-royal-hs), var(--jc-color-deep-l));
+    --jc-color-neutral-deep: hsl(var(--jc-color-neutral-hs), var(--jc-color-deep-l));
 
     --jc-color-primary-ink: hsl(var(--jc-color-primary-hs), var(--jc-color-ink-l));
     --jc-color-info-ink: hsl(var(--jc-color-info-hs), var(--jc-color-ink-l));

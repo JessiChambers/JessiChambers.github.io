@@ -1,7 +1,10 @@
 @import "./styles/Header.css";
 @import "./styles/Landing.css";
 @import "./styles/Demos.css";
+@import "./styles/DemoPage.css";
+@import "./styles/ColorSystem.css";
 @import "./styles/Footer.css";
+@import "./styles/Sandbox.css";
 
 jc-main {
     .router-content {

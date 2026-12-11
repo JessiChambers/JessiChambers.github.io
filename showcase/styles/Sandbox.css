@@ -1,0 +1,338 @@
+jc-main .jc-sandbox {
+        display: flex;
+        flex-direction: column;
+        gap: 1em;
+        padding: 1em;
+        height: fit-content;
+
+    .row {
+        display: flex;
+        gap: 1em;
+        height: fit-content;
+    }
+    
+    .btn-Primary-Air {
+        --sandbox-bg: var(--jc-color-primary-air);
+    }
+        
+    .btn-Primary-pale {
+        --sandbox-bg: var(--jc-color-primary-pale);
+    }
+    
+    .btn-Primary-lt {
+        --sandbox-bg: var(--jc-color-primary-lt);
+    }
+    
+    .btn-Primary {
+        --sandbox-bg: var(--jc-color-primary);
+    }
+    
+    .btn-Primary-dk {
+        --sandbox-bg: var(--jc-color-primary-dk);
+    }
+    
+    .btn-Primary-deep {
+        --sandbox-bg: var(--jc-color-primary-deep);
+    }
+    
+    .btn-Primary-ink {
+        --sandbox-bg: var(--jc-color-primary-ink);
+    }
+    
+    .btn-Info-Air {
+        --sandbox-bg: var(--jc-color-info-air);
+    }
+        
+    .btn-Info-pale {
+        --sandbox-bg: var(--jc-color-info-pale);
+    }
+    
+    .btn-Info-lt {
+        --sandbox-bg: var(--jc-color-info-lt);
+    }
+    
+    .btn-Info {
+        --sandbox-bg: var(--jc-color-info);
+    }
+    
+    .btn-Info-dk {
+        --sandbox-bg: var(--jc-color-info-dk);
+    }
+    
+    .btn-Info-deep {
+        --sandbox-bg: var(--jc-color-info-deep);
+    }
+    
+    .btn-Info-ink {
+        --sandbox-bg: var(--jc-color-info-ink);
+    }
+    
+    .btn-Success-Air {
+        --sandbox-bg: var(--jc-color-success-air);
+    }
+        
+    .btn-Success-pale {
+        --sandbox-bg: var(--jc-color-success-pale);
+    }
+    
+    .btn-Success-lt {
+        --sandbox-bg: var(--jc-color-success-lt);
+    }
+    
+    .btn-Success {
+        --sandbox-bg: var(--jc-color-success);
+    }
+    
+    .btn-Success-dk {
+        --sandbox-bg: var(--jc-color-success-dk);
+    }
+    
+    .btn-Success-deep {
+        --sandbox-bg: var(--jc-color-success-deep);
+    }
+    
+    .btn-Success-ink {
+        --sandbox-bg: var(--jc-color-success-ink);
+    }
+    
+    .btn-Warning-Air {
+        --sandbox-bg: var(--jc-color-warning-air);
+    }
+        
+    .btn-Warning-pale {
+        --sandbox-bg: var(--jc-color-warning-pale);
+    }
+    
+    .btn-Warning-lt {
+        --sandbox-bg: var(--jc-color-warning-lt);
+    }
+    
+    .btn-Warning {
+        --sandbox-bg: var(--jc-color-warning);
+    }
+    
+    .btn-Warning-dk {
+        --sandbox-bg: var(--jc-color-warning-dk);
+    }
+    
+    .btn-Warning-deep {
+        --sandbox-bg: var(--jc-color-warning-deep);
+    }
+    
+    .btn-Warning-ink {
+        --sandbox-bg: var(--jc-color-warning-ink);
+    }
+    
+    .btn-Danger-Air {
+        --sandbox-bg: var(--jc-color-danger-air);
+    }
+        
+    .btn-Danger-pale {
+        --sandbox-bg: var(--jc-color-danger-pale);
+    }
+    
+    .btn-Danger-lt {
+        --sandbox-bg: var(--jc-color-danger-lt);
+    }
+    
+    .btn-Danger {
+        --sandbox-bg: var(--jc-color-danger);
+    }
+    
+    .btn-Danger-dk {
+        --sandbox-bg: var(--jc-color-danger-dk);
+    }
+    
+    .btn-Danger-deep {
+        --sandbox-bg: var(--jc-color-danger-deep);
+    }
+    
+    .btn-Danger-ink {
+        --sandbox-bg: var(--jc-color-danger-ink);
+    }
+    
+    .btn-Royal-Air {
+        --sandbox-bg: var(--jc-color-royal-air);
+    }
+        
+    .btn-Royal-pale {
+        --sandbox-bg: var(--jc-color-royal-pale);
+    }
+    
+    .btn-Royal-lt {
+        --sandbox-bg: var(--jc-color-royal-lt);
+    }
+    
+    .btn-Royal {
+        --sandbox-bg: var(--jc-color-royal);
+    }
+    
+    .btn-Royal-dk {
+        --sandbox-bg: var(--jc-color-royal-dk);
+    }
+    
+    .btn-Royal-deep {
+        --sandbox-bg: var(--jc-color-royal-deep);
+    }
+    
+    .btn-Royal-ink {
+        --sandbox-bg: var(--jc-color-royal-ink);
+    }
+    
+    .btn-Neutral-Air {
+        --sandbox-bg: var(--jc-color-neutral-air);
+    }
+    
+    .btn-Neutral-pale {
+        --sandbox-bg: var(--jc-color-neutral-pale);
+    }
+
+    .btn-Neutral-lt {
+        --sandbox-bg: var(--jc-color-neutral-lt);
+    }
+
+    .btn-Neutral {
+        --sandbox-bg: var(--jc-color-neutral);
+    }
+
+    .btn-Neutral-dk {
+        --sandbox-bg: var(--jc-color-neutral-dk);
+    }
+
+    .btn-Neutral-deep {
+        --sandbox-bg: var(--jc-color-neutral-deep);
+    }
+
+    .btn-Neutral-ink {
+        --sandbox-bg: var(--jc-color-neutral-ink);
+    }
+
+    button {
+        background-color: var(--sandbox-bg);
+        border: 1px solid var(--sandbox-bg);
+        box-shadow: none;
+        outline: none;
+        border-radius: 8px;
+        padding: 0.5em;
+
+        --sandbox-target-contrast: 5;
+        --sandbox-preferred-tint: 0.15;
+
+        --sandbox-luminance:
+            calc(0.2126 * r + 0.7152 * g + 0.0722 * b);
+
+        /* Black/white decision */
+        --sandbox-contrast-channel: round(
+            up,
+            max(0, calc(0.1791287847 - var(--sandbox-luminance))),
+            1
+        );
+
+        --sandbox-dark-luminance-max: 0.06;
+        --sandbox-light-luminance-min: 0.90;
+
+        --sandbox-dark-tint-limit: min(
+            calc(
+                (
+                    (var(--sandbox-luminance) + 0.05)
+                    / var(--sandbox-target-contrast) - 0.05
+                )
+                / max(0.000001, var(--sandbox-luminance))
+            ),
+            calc(
+                var(--sandbox-dark-luminance-max)
+                / max(0.000001, var(--sandbox-luminance))
+            )
+        );
+
+        --sandbox-light-tint-limit: min(
+            calc(
+                (
+                    1.05 - var(--sandbox-target-contrast)
+                    * (var(--sandbox-luminance) + 0.05)
+                )
+                / max(0.000001, 1 - var(--sandbox-luminance))
+            ),
+            calc(
+                (1 - var(--sandbox-light-luminance-min))
+                / max(0.000001, 1 - var(--sandbox-luminance))
+            )
+        );
+
+        /* Select the appropriate tint limit */
+        --sandbox-tint-limit: calc(
+            var(--sandbox-contrast-channel)
+            * var(--sandbox-light-tint-limit)
+            +
+            (1 - var(--sandbox-contrast-channel))
+            * var(--sandbox-dark-tint-limit)
+        );
+
+        /* Constrain the preferred tint */
+        --sandbox-tint: clamp(
+            0,
+            var(--sandbox-tint-limit),
+            var(--sandbox-preferred-tint)
+        );
+
+        /* Generate the tinted foreground */
+        --calc-text-color: color(
+            from var(--sandbox-bg)
+            srgb-linear
+            calc(
+                var(--sandbox-contrast-channel) +
+                (r - var(--sandbox-contrast-channel))
+                * var(--sandbox-tint)
+            )
+            calc(
+                var(--sandbox-contrast-channel) +
+                (g - var(--sandbox-contrast-channel))
+                * var(--sandbox-tint)
+            )
+            calc(
+                var(--sandbox-contrast-channel) +
+                (b - var(--sandbox-contrast-channel))
+                * var(--sandbox-tint)
+            )
+            / 1
+        );
+
+        color: var(--calc-text-color);
+        border-color: var(--calc-text-color);
+
+        --sandbox-hover-offset: 4;
+        --sandbox-active-offset: 8;
+
+        --sandbox-interaction-direction:
+            calc(1 - 2 * var(--sandbox-contrast-channel));
+
+        --sandbox-interaction-source: color(
+            from var(--sandbox-bg)
+            srgb-linear
+            r g b
+            / calc(0.5 + 0.25 * var(--sandbox-interaction-direction))
+        );
+
+        --sandbox-bg-hover: hsl(
+            from var(--sandbox-interaction-source)
+            h s
+            clamp(0, calc(l + var(--sandbox-hover-offset) * (4 * alpha - 2)), 100)
+            / 1
+        );
+
+        --sandbox-bg-active: hsl(
+            from var(--sandbox-interaction-source)
+            h s
+            clamp(0, calc(l + var(--sandbox-active-offset) * (4 * alpha - 2)), 100)
+            / 1
+        );
+
+        &:hover {
+            background-color: var(--sandbox-bg-hover);
+        }
+
+        &:active {
+            background-color: var(--sandbox-bg-active);
+        }
+    }
+}

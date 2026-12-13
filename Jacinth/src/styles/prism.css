@@ -176,6 +176,11 @@ jc-main {
     inherits: false;
     initial-value: transparent;
 }
+@property --jce-interaction-color-overlay {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: transparent;
+}
 
 /* Shared mathematics — evaluate on each consuming element. */
 jc-main :where([data-variant], [data-prism], [data-prism] *) {

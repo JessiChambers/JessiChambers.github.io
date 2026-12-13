@@ -54,6 +54,7 @@ export type Corner =
     | "pill";
 
 export type Weight =
+    | "normal"
     | "bold"
     | "bolder";
 

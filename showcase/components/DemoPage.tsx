@@ -6,13 +6,15 @@ export interface DemoPageProps {
     description?: string;
     children: ReactNode;
     code?: ReactNode;
+    actions?: ReactNode;
 }
 
 export function DemoPage({
     title,
     description,
     children,
-    code
+    code,
+    actions
 }: DemoPageProps) {
     const [showCode, setShowCode] = useState(false);
     const codeId = useId();
@@ -21,18 +23,22 @@ export function DemoPage({
     return (
         <section className="demo-page">
             <div className="demo-page-header">
-                <h1>{title}</h1>
+                <h1 data-variant="royal">{title}</h1>
 
-                {hasCode && (
-                    <Button
-                        variant="royal-air"
-                        aria-expanded={showCode}
-                        aria-controls={codeId}
-                        onClick={() => setShowCode(prev => !prev)}
-                    >
-                        {showCode ? "Hide Code" : "Show Code"}
-                    </Button>
-                )}
+                <div className="demo-page-actions">
+                    {actions}
+
+                    {hasCode && (
+                        <Button
+                            variant="royal-air"
+                            aria-expanded={showCode}
+                            aria-controls={codeId}
+                            onClick={() => setShowCode(prev => !prev)}
+                        >
+                            {showCode ? "Hide Code" : "Show Code"}
+                        </Button>
+                    )}
+                </div>
             </div>
 
             {description && (

@@ -1,8 +1,58 @@
 jc-main {
+    .prism-workspace {
+        container: prismWorkspace / inline-size;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .prism-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 1em;
+
+        &[data-builder-open] {
+            grid-template-columns:
+                minmax(0, 1fr)
+                minmax(16rem, 22rem);
+        }
+    }
+
+    .prism-preview {
+        min-width: 0;
+    }
+
+    .prism-builder {
+        min-width: 0;
+        padding: 1em;
+
+        background-color: var(--jc-color-interactable-bg);
+        --jc-color-text-surface: var(--jc-color-interactable-bg);
+
+        border: var(--jc-base-border-width)
+            var(--jc-base-border-style)
+            var(--jc-color-border-lt);
+
+        border-radius: var(--jc-base-corner-radius);
+
+        &[hidden] {
+            display: none;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+    }
+
     .color-system {
         container: colorSystem / inline-size;
         width: 100%;
         min-width: 0;
+
+        h2 {
+            margin: 0;
+            color: var(--jc-color-royal-deep);
+        }
     }
 
     .semantic-palette {
@@ -17,14 +67,6 @@ jc-main {
         border-radius: var(--jc-base-corner-radius);
     }
 
-    .semantic-palette-row,
-    .semantic-palette-header-row {
-        display: grid;
-        grid-template-columns: 6rem minmax(0, 1fr);
-        align-items: center;
-        gap: 1rem;
-    }
-
     .semantic-palette-label,
     .semantic-palette-label-placeholder {
         font-weight: 500;
@@ -34,9 +76,18 @@ jc-main {
     .semantic-palette-tones,
     .semantic-palette-tone-headers {
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        grid-template-areas: 'air pale lt mid dk deep ink';
         gap: 0.5rem;
         text-align: center;
+
+        *:nth-child(1) { grid-area: air; }
+        *:nth-child(2) { grid-area: pale; }
+        *:nth-child(3) { grid-area: lt; }
+        *:nth-child(4) { grid-area: mid; }
+        *:nth-child(5) { grid-area: dk; }
+        *:nth-child(6) { grid-area: deep; }
+        *:nth-child(7) { grid-area: ink; }
     }
 
     .semantic-swatch {
@@ -44,20 +95,34 @@ jc-main {
         flex-direction: column;
         gap: 0.25rem;
         text-align: center;
-        font-size: small;
         min-width: 0;
     }
 
     .semantic-swatch-color {
         height: 3rem;
+        background-color: var(--jc-style-bg-color);
+        color: var(--jc-style-text-color);
         border-radius: var(--jc-base-corner-radius);
+        align-content: center;
     }
 
-    @container colorSystem (max-width: 500px) {
-        .semantic-palette-row,
-        .semantic-palette-header-row {
+    @container prismWorkspace (max-width: 800px) {
+        .prism-layout[data-builder-open] {
             grid-template-columns: minmax(0, 1fr);
-            gap: 0.5rem;
+
+            .prism-preview {
+                display: none;
+            }
+        }
+    }
+
+    @container colorSystem (max-width: 550px) {
+        .semantic-palette-tones,
+        .semantic-palette-tone-headers {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-areas: 'mid mid mid'
+                                 'air pale lt '
+                                 'dk deep ink';
         }
 
         .semantic-palette-label,
@@ -67,10 +132,6 @@ jc-main {
 
         .semantic-palette-tones {
             gap: 0.25rem;
-        }
-
-        .semantic-swatch {
-            font-size: x-small;
         }
     }
 }

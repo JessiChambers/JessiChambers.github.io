@@ -44,6 +44,95 @@ jc-main {
 
 
     /* =====================================================================
+       CONTRAST AND INTERACTION CONFIGURATION
+       Public configuration consumed by the color calculation engine.
+       ===================================================================== */
+
+    /* Contrast requirements and foreground preferences */
+
+    --jc-contrast-target: 4.55;
+    --jc-contrast-preferred-tint: 0.15;
+    --jc-contrast-dark-luminance-max: 0.06;
+    --jc-contrast-light-luminance-min: 0.90;
+
+    /* Standard appearance interaction offsets.
+       Unitless HSL lightness percentage-point adjustments. */
+
+    --jc-color-hover-offset: 4;
+    --jc-color-active-offset: 8;
+
+    /* Text appearance interaction strengths.
+       Unitless blend factors between 0 and 1. */
+
+    --jc-color-text-hover-strength: 0.1;
+    --jc-color-text-active-strength: 0.2;
+
+    /* Existing fixed lightness values */
+
+    --jc-color-outline-l: 60%;
+    --jc-color-hover-l: 40%;
+    --jc-color-active-l: 30%;
+    --jc-color-text-l: 20%;
+    --jc-color-button-text-l: 100%;
+
+
+    /* =====================================================================
+       CONTEXTUAL COLOR TOKENS
+       Colors assigned to specific UI responsibilities.
+       ===================================================================== */
+
+    /* Application surfaces */
+
+    --jc-color-background: hsl(var(--jc-color-primary-hs), 97%);
+    --jc-color-text-surface: var(--jc-color-background);
+
+    /* Borders and focus indicators */
+
+    --jc-color-border-lt: hsl(var(--jc-color-neutral-hs), 90%);
+    --jc-color-focus-outline: hsl(var(--jc-color-royal-hs), 60%);
+
+    /* Form controls */
+
+    --jc-color-placeholder-text: hsl(var(--jc-color-neutral-hs), 70%);
+    --jc-color-input-group-icon: hsl(var(--jc-color-neutral-hs), 60%);
+    --jc-color-input-border: hsl(var(--jc-color-neutral-hs), 80%);
+
+    /* Header */
+
+    --jc-color-header-background: hsl(var(--jc-color-primary-hs), 20%);
+    --jc-color-header-text: hsl(var(--jc-color-neutral-hs), 100%);
+    --jc-color-header-user-account: var(--jc-color-primary);
+
+    /* Interactables */
+
+    --jc-color-dark-button-text: hsl(var(--jc-color-neutral-hs), 100%);
+
+    --jc-color-interactable-bg: white;
+    --jc-color-interactable-text: var(--jc-color-neutral-dk);
+    --jc-color-interactable-border: var(--jc-color-input-border);
+
+    /* Disabled interactables */
+
+    --jc-color-interactable-bg-disabled: hsl(var(--jc-color-neutral-hs), 95%);
+    --jc-color-interactable-text-disabled: var(--jc-color-neutral-lt);
+
+
+    /* =====================================================================
+       STATE-DEPENDENT OVERRIDES
+       Contextual reassignment of public color tokens.
+       ===================================================================== */
+
+    *[data-disabled] {
+        --jc-color-interactable-bg: var(--jc-color-interactable-bg-disabled);
+        --jc-color-interactable-text: var(--jc-color-interactable-text-disabled);
+    }
+}
+
+
+jc-main,
+jc-main [data-jc-theme] {
+   
+    /* =====================================================================
        SEMANTIC COLOR ASSIGNMENTS
        Map foundational colors to their intended semantic purposes.
        ===================================================================== */
@@ -147,89 +236,4 @@ jc-main {
     --jc-color-danger-ink: hsl(var(--jc-color-danger-hs), var(--jc-color-ink-l));
     --jc-color-royal-ink: hsl(var(--jc-color-royal-hs), var(--jc-color-ink-l));
     --jc-color-neutral-ink: hsl(var(--jc-color-neutral-hs), var(--jc-color-ink-l));
-
-
-    /* =====================================================================
-       CONTRAST AND INTERACTION CONFIGURATION
-       Public configuration consumed by the color calculation engine.
-       ===================================================================== */
-
-    /* Contrast requirements and foreground preferences */
-
-    --jc-contrast-target: 4.55;
-    --jc-contrast-preferred-tint: 0.15;
-    --jc-contrast-dark-luminance-max: 0.06;
-    --jc-contrast-light-luminance-min: 0.90;
-
-    /* Standard appearance interaction offsets.
-       Unitless HSL lightness percentage-point adjustments. */
-
-    --jc-color-hover-offset: 4;
-    --jc-color-active-offset: 8;
-
-    /* Text appearance interaction strengths.
-       Unitless blend factors between 0 and 1. */
-
-    --jc-color-text-hover-strength: 0.1;
-    --jc-color-text-active-strength: 0.2;
-
-    /* Existing fixed lightness values */
-
-    --jc-color-outline-l: 60%;
-    --jc-color-hover-l: 40%;
-    --jc-color-active-l: 30%;
-    --jc-color-text-l: 20%;
-    --jc-color-button-text-l: 100%;
-
-
-    /* =====================================================================
-       CONTEXTUAL COLOR TOKENS
-       Colors assigned to specific UI responsibilities.
-       ===================================================================== */
-
-    /* Application surfaces */
-
-    --jc-color-background: hsl(var(--jc-color-primary-hs), 97%);
-    --jc-color-text-surface: var(--jc-color-background);
-
-    /* Borders and focus indicators */
-
-    --jc-color-border-lt: hsl(var(--jc-color-neutral-hs), 90%);
-    --jc-color-focus-outline: hsl(var(--jc-color-royal-hs), 60%);
-
-    /* Form controls */
-
-    --jc-color-placeholder-text: hsl(var(--jc-color-neutral-hs), 70%);
-    --jc-color-input-group-icon: hsl(var(--jc-color-neutral-hs), 60%);
-    --jc-color-input-border: hsl(var(--jc-color-neutral-hs), 80%);
-
-    /* Header */
-
-    --jc-color-header-background: hsl(var(--jc-color-primary-hs), 20%);
-    --jc-color-header-text: hsl(var(--jc-color-neutral-hs), 100%);
-    --jc-color-header-user-account: var(--jc-color-primary);
-
-    /* Interactables */
-
-    --jc-color-dark-button-text: hsl(var(--jc-color-neutral-hs), 100%);
-
-    --jc-color-interactable-bg: white;
-    --jc-color-interactable-text: var(--jc-color-neutral-dk);
-    --jc-color-interactable-border: var(--jc-color-input-border);
-
-    /* Disabled interactables */
-
-    --jc-color-interactable-bg-disabled: hsl(var(--jc-color-neutral-hs), 95%);
-    --jc-color-interactable-text-disabled: var(--jc-color-neutral-lt);
-
-
-    /* =====================================================================
-       STATE-DEPENDENT OVERRIDES
-       Contextual reassignment of public color tokens.
-       ===================================================================== */
-
-    *[data-disabled] {
-        --jc-color-interactable-bg: var(--jc-color-interactable-bg-disabled);
-        --jc-color-interactable-text: var(--jc-color-interactable-text-disabled);
-    }
 }

@@ -43,7 +43,7 @@ export function Landing() {
                     </div>
                 </div>
                 <Link
-                    href="#/"
+                    href="#/demos"
                     variant="royal-air"
                     edge="solid"
                     corner="pill"

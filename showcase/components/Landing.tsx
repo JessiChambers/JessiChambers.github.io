@@ -1,4 +1,4 @@
-import { Link } from "../../src";
+import { Link } from "../../Jacinth/src";
 
 export function Landing() {
     return (
@@ -44,8 +44,7 @@ export function Landing() {
                 </div>
                 <Link
                     href="#/"
-                    variant="warning"
-                    appearance="invert"
+                    variant="royal-air"
                     edge="solid"
                     corner="pill"
                 >Demos</Link>

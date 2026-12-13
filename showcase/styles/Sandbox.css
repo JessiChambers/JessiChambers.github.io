@@ -1,4 +1,4 @@
-/******************************************************************************
+/* /******************************************************************************
  * COLOR ENGINE — VARIABLE NAMING CONVENTIONS
  ******************************************************************************
  * Public:  --jc-{domain}-{name}
@@ -51,7 +51,7 @@
  * EXAMPLES
  * --jc-color-primary-hs
  * --jc-contrast-target
- * --jc-variant-bg-hover-color
+ * --jc-style-bg-hover-color
  * --jce-contrast-const-epsilon
  * --jce-contrast-expr-luminance
  * --jce-interaction-calc-max-strength
@@ -61,9 +61,9 @@
 /******************************************************************************
  * SECTION 1 — ENGINE / LIBRARY CODE (KEEP)
  *
- * The public input --jc-contrast-source is the semantic color for either
+ * The public input --jc-style-base-color is the semantic color for either
  * appearance. --jc-contrast-against defaults to the inherited text surface.
- * All five --jc-variant-* outputs are provided; the Text appearance also
+ * All five --jc-style-* outputs are provided; the Text appearance also
  * exposes --jc-contrast-result for other consumers.
  *
  * Integration selectors: [data-jce-engine="standard"|"text"] are temporary
@@ -229,8 +229,8 @@ jc-main .jc-sandbox:not(:has(#is-text:checked)) button /* SANDBOX ALIAS */ {
         + var(--jce-contrast-expr-light-tint-limit) * var(--jce-contrast-expr-endpoint)
     ), var(--jc-contrast-preferred-tint));
 
-    --jc-variant-text-color: color(
-        from var(--jc-contrast-source) srgb-linear
+    --jc-style-text-color: color(
+        from var(--jc-style-base-color) srgb-linear
         calc(r * var(--jce-contrast-expr-tint) + var(--jce-contrast-expr-endpoint) * (1 - var(--jce-contrast-expr-tint)))
         calc(g * var(--jce-contrast-expr-tint) + var(--jce-contrast-expr-endpoint) * (1 - var(--jce-contrast-expr-tint)))
         calc(b * var(--jce-contrast-expr-tint) + var(--jce-contrast-expr-endpoint) * (1 - var(--jce-contrast-expr-tint)))
@@ -239,19 +239,19 @@ jc-main .jc-sandbox:not(:has(#is-text:checked)) button /* SANDBOX ALIAS */ {
 
     /* Pass the direction via alpha: .75 = lighten; .25 = darken. */
     --jce-interaction-color-source: color(
-        from var(--jc-contrast-source) srgb-linear r g b
+        from var(--jc-style-base-color) srgb-linear r g b
         / calc(var(--jce-interaction-const-lighten-alpha) - var(--jce-interaction-const-alpha-span) * var(--jce-contrast-expr-endpoint))
     );
     --jce-interaction-expr-direction: calc((alpha - var(--jce-interaction-const-alpha-midpoint)) / var(--jce-interaction-const-alpha-radius));
 
-    --jc-variant-bg-color: color(from var(--jc-contrast-source) srgb r g b / 1);
-    --jc-variant-border-color: var(--jc-variant-text-color);
-    --jc-variant-bg-hover-color: hsl(
+    --jc-style-bg-color: color(from var(--jc-style-base-color) srgb r g b / 1);
+    --jc-style-border-color: var(--jc-style-text-color);
+    --jc-style-bg-hover-color: hsl(
         from var(--jce-interaction-color-source) h s
         clamp(0, calc(l + var(--jc-color-hover-offset) * var(--jce-interaction-expr-direction)), 100)
         / 1
     );
-    --jc-variant-bg-active-color: hsl(
+    --jc-style-bg-active-color: hsl(
         from var(--jce-interaction-color-source) h s
         clamp(0, calc(l + var(--jc-color-active-offset) * var(--jce-interaction-expr-direction)), 100)
         / 1
@@ -269,7 +269,7 @@ jc-main .jc-sandbox:has(#is-text:checked) button /* SANDBOX ALIAS */ {
     );
     --jce-contrast-color-combined: color-mix(
         in srgb-linear,
-        var(--jc-contrast-source) 50%, var(--jce-contrast-color-surface-carrier) 50%
+        var(--jc-style-base-color) 50%, var(--jce-contrast-color-surface-carrier) 50%
     );
     --jce-contrast-expr-surface-y: clamp(0, calc(2 * alpha - 1), 1);
     --jce-contrast-expr-source-y: clamp(0, calc(2 * alpha * var(--jce-contrast-expr-luminance)), 1);
@@ -394,14 +394,14 @@ jc-main .jc-sandbox:has(#is-text:checked) button /* SANDBOX ALIAS */ {
         / 1
     );
 
-    --jc-variant-text-color: var(--jc-contrast-result);
-    --jc-variant-border-color: transparent;
-    --jc-variant-bg-color: transparent;
-    --jc-variant-bg-hover-color: color-mix(
+    --jc-style-text-color: var(--jc-contrast-result);
+    --jc-style-border-color: transparent;
+    --jc-style-bg-color: transparent;
+    --jc-style-bg-hover-color: color-mix(
         in srgb-linear, var(--jc-contrast-against, var(--jc-color-text-surface)), var(--jce-interaction-color-overlay)
         calc(var(--jc-color-text-hover-strength) * 100%)
     );
-    --jc-variant-bg-active-color: color-mix(
+    --jc-style-bg-active-color: color-mix(
         in srgb-linear, var(--jc-contrast-against, var(--jc-color-text-surface)), var(--jce-interaction-color-overlay)
         calc(var(--jc-color-text-active-strength) * 100%)
     );
@@ -428,220 +428,220 @@ jc-main .jc-sandbox {
     }
 
     .btn-Primary-Air {
-        --jc-contrast-source: var(--jc-color-primary-air);
+        --jc-style-base-color: var(--jc-color-primary-air);
     }
 
     .btn-Primary-pale {
-        --jc-contrast-source: var(--jc-color-primary-pale);
+        --jc-style-base-color: var(--jc-color-primary-pale);
     }
 
     .btn-Primary-lt {
-        --jc-contrast-source: var(--jc-color-primary-lt);
+        --jc-style-base-color: var(--jc-color-primary-lt);
     }
 
     .btn-Primary {
-        --jc-contrast-source: var(--jc-color-primary);
+        --jc-style-base-color: var(--jc-color-primary);
     }
 
     .btn-Primary-dk {
-        --jc-contrast-source: var(--jc-color-primary-dk);
+        --jc-style-base-color: var(--jc-color-primary-dk);
     }
 
     .btn-Primary-deep {
-        --jc-contrast-source: var(--jc-color-primary-deep);
+        --jc-style-base-color: var(--jc-color-primary-deep);
     }
 
     .btn-Primary-ink {
-        --jc-contrast-source: var(--jc-color-primary-ink);
+        --jc-style-base-color: var(--jc-color-primary-ink);
     }
 
     .btn-Info-Air {
-        --jc-contrast-source: var(--jc-color-info-air);
+        --jc-style-base-color: var(--jc-color-info-air);
     }
 
     .btn-Info-pale {
-        --jc-contrast-source: var(--jc-color-info-pale);
+        --jc-style-base-color: var(--jc-color-info-pale);
     }
 
     .btn-Info-lt {
-        --jc-contrast-source: var(--jc-color-info-lt);
+        --jc-style-base-color: var(--jc-color-info-lt);
     }
 
     .btn-Info {
-        --jc-contrast-source: var(--jc-color-info);
+        --jc-style-base-color: var(--jc-color-info);
     }
 
     .btn-Info-dk {
-        --jc-contrast-source: var(--jc-color-info-dk);
+        --jc-style-base-color: var(--jc-color-info-dk);
     }
 
     .btn-Info-deep {
-        --jc-contrast-source: var(--jc-color-info-deep);
+        --jc-style-base-color: var(--jc-color-info-deep);
     }
 
     .btn-Info-ink {
-        --jc-contrast-source: var(--jc-color-info-ink);
+        --jc-style-base-color: var(--jc-color-info-ink);
     }
 
     .btn-Success-Air {
-        --jc-contrast-source: var(--jc-color-success-air);
+        --jc-style-base-color: var(--jc-color-success-air);
     }
 
     .btn-Success-pale {
-        --jc-contrast-source: var(--jc-color-success-pale);
+        --jc-style-base-color: var(--jc-color-success-pale);
     }
 
     .btn-Success-lt {
-        --jc-contrast-source: var(--jc-color-success-lt);
+        --jc-style-base-color: var(--jc-color-success-lt);
     }
 
     .btn-Success {
-        --jc-contrast-source: var(--jc-color-success);
+        --jc-style-base-color: var(--jc-color-success);
     }
 
     .btn-Success-dk {
-        --jc-contrast-source: var(--jc-color-success-dk);
+        --jc-style-base-color: var(--jc-color-success-dk);
     }
 
     .btn-Success-deep {
-        --jc-contrast-source: var(--jc-color-success-deep);
+        --jc-style-base-color: var(--jc-color-success-deep);
     }
 
     .btn-Success-ink {
-        --jc-contrast-source: var(--jc-color-success-ink);
+        --jc-style-base-color: var(--jc-color-success-ink);
     }
 
     .btn-Warning-Air {
-        --jc-contrast-source: var(--jc-color-warning-air);
+        --jc-style-base-color: var(--jc-color-warning-air);
     }
 
     .btn-Warning-pale {
-        --jc-contrast-source: var(--jc-color-warning-pale);
+        --jc-style-base-color: var(--jc-color-warning-pale);
     }
 
     .btn-Warning-lt {
-        --jc-contrast-source: var(--jc-color-warning-lt);
+        --jc-style-base-color: var(--jc-color-warning-lt);
     }
 
     .btn-Warning {
-        --jc-contrast-source: var(--jc-color-warning);
+        --jc-style-base-color: var(--jc-color-warning);
     }
 
     .btn-Warning-dk {
-        --jc-contrast-source: var(--jc-color-warning-dk);
+        --jc-style-base-color: var(--jc-color-warning-dk);
     }
 
     .btn-Warning-deep {
-        --jc-contrast-source: var(--jc-color-warning-deep);
+        --jc-style-base-color: var(--jc-color-warning-deep);
     }
 
     .btn-Warning-ink {
-        --jc-contrast-source: var(--jc-color-warning-ink);
+        --jc-style-base-color: var(--jc-color-warning-ink);
     }
 
     .btn-Danger-Air {
-        --jc-contrast-source: var(--jc-color-danger-air);
+        --jc-style-base-color: var(--jc-color-danger-air);
     }
 
     .btn-Danger-pale {
-        --jc-contrast-source: var(--jc-color-danger-pale);
+        --jc-style-base-color: var(--jc-color-danger-pale);
     }
 
     .btn-Danger-lt {
-        --jc-contrast-source: var(--jc-color-danger-lt);
+        --jc-style-base-color: var(--jc-color-danger-lt);
     }
 
     .btn-Danger {
-        --jc-contrast-source: var(--jc-color-danger);
+        --jc-style-base-color: var(--jc-color-danger);
     }
 
     .btn-Danger-dk {
-        --jc-contrast-source: var(--jc-color-danger-dk);
+        --jc-style-base-color: var(--jc-color-danger-dk);
     }
 
     .btn-Danger-deep {
-        --jc-contrast-source: var(--jc-color-danger-deep);
+        --jc-style-base-color: var(--jc-color-danger-deep);
     }
 
     .btn-Danger-ink {
-        --jc-contrast-source: var(--jc-color-danger-ink);
+        --jc-style-base-color: var(--jc-color-danger-ink);
     }
 
     .btn-Royal-Air {
-        --jc-contrast-source: var(--jc-color-royal-air);
+        --jc-style-base-color: var(--jc-color-royal-air);
     }
 
     .btn-Royal-pale {
-        --jc-contrast-source: var(--jc-color-royal-pale);
+        --jc-style-base-color: var(--jc-color-royal-pale);
     }
 
     .btn-Royal-lt {
-        --jc-contrast-source: var(--jc-color-royal-lt);
+        --jc-style-base-color: var(--jc-color-royal-lt);
     }
 
     .btn-Royal {
-        --jc-contrast-source: var(--jc-color-royal);
+        --jc-style-base-color: var(--jc-color-royal);
     }
 
     .btn-Royal-dk {
-        --jc-contrast-source: var(--jc-color-royal-dk);
+        --jc-style-base-color: var(--jc-color-royal-dk);
     }
 
     .btn-Royal-deep {
-        --jc-contrast-source: var(--jc-color-royal-deep);
+        --jc-style-base-color: var(--jc-color-royal-deep);
     }
 
     .btn-Royal-ink {
-        --jc-contrast-source: var(--jc-color-royal-ink);
+        --jc-style-base-color: var(--jc-color-royal-ink);
     }
 
     .btn-Neutral-Air {
-        --jc-contrast-source: var(--jc-color-neutral-air);
+        --jc-style-base-color: var(--jc-color-neutral-air);
     }
 
     .btn-Neutral-pale {
-        --jc-contrast-source: var(--jc-color-neutral-pale);
+        --jc-style-base-color: var(--jc-color-neutral-pale);
     }
 
     .btn-Neutral-lt {
-        --jc-contrast-source: var(--jc-color-neutral-lt);
+        --jc-style-base-color: var(--jc-color-neutral-lt);
     }
 
     .btn-Neutral {
-        --jc-contrast-source: var(--jc-color-neutral);
+        --jc-style-base-color: var(--jc-color-neutral);
     }
 
     .btn-Neutral-dk {
-        --jc-contrast-source: var(--jc-color-neutral-dk);
+        --jc-style-base-color: var(--jc-color-neutral-dk);
     }
 
     .btn-Neutral-deep {
-        --jc-contrast-source: var(--jc-color-neutral-deep);
+        --jc-style-base-color: var(--jc-color-neutral-deep);
     }
 
     .btn-Neutral-ink {
-        --jc-contrast-source: var(--jc-color-neutral-ink);
+        --jc-style-base-color: var(--jc-color-neutral-ink);
     }
 
     button {
         /* Sandbox presentation only. Do not move into the library. */
-        border: 1px solid var(--jc-contrast-source);
+        border: 1px solid var(--jc-style-base-color);
         box-shadow: none;
         outline: none;
         border-radius: 8px;
         padding: 0.5em;
 
         /* Consume the engine outputs; the engine never paints the element. */
-        color: var(--jc-variant-text-color);
-        border-color: var(--jc-variant-border-color);
-        background-color: var(--jc-variant-bg-color);
+        color: var(--jc-style-text-color);
+        border-color: var(--jc-style-border-color);
+        background-color: var(--jc-style-bg-color);
 
         &:hover {
-            background-color: var(--jc-variant-bg-hover-color);
+            background-color: var(--jc-style-bg-hover-color);
         }
 
         &:active {
-            background-color: var(--jc-variant-bg-active-color);
+            background-color: var(--jc-style-bg-active-color);
         }
     }
 }

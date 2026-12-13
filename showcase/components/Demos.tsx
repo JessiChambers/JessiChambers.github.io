@@ -1,5 +1,5 @@
 import { Outlet, useLocation } from "react-router";
-import { Link } from "../../src";
+import { Link } from "../../Jacinth/src";
 
 const demoRoutes = [
     {

@@ -1,14 +1,19 @@
 
 /******************************************************************************
- * JC LIBRARY - PUBLIC DESIGN TOKENS
+ * JACINTH | Design Tokens
  *
- * Foundational values, semantic color definitions, calculated tonal values,
- * contextual styling tokens, and configurable color engine settings.
+ * Public foundational values, semantic colors, tonal palettes, contextual
+ * colors, and engine configuration.
  *
- * Naming convention: --jc-{domain}-{name}
+ * All variables use the --jc- namespace and are available for consumption
+ * or customization.
  *
- * Private engine constants and calculations belong in the color engine
- * stylesheet and use the --jce- namespace.
+ * Palette structure:
+ *   Foundational HS pairs -> Semantic HS pairs -> Tonal colors
+ *
+ * Tones: air, pale, lt, medium (default), dk, deep, ink
+ *
+ * Private engine constants and calculations belong in prism.css.
  *****************************************************************************/
 
 jc-main {

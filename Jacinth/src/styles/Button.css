@@ -7,24 +7,24 @@ jc-main {
 
         padding: 0.5em 1em;
 
-        border-width: var(--jc-variant-border-width);
-        border-style: var(--jc-variant-border-style);
+        border-width: var(--jc-style-border-width);
+        border-style: var(--jc-style-border-style);
         border-radius: var(--jc-base-corner-radius);
 
-        color: var(--jc-variant-text-color);
-        background-color: var(--jc-variant-bg-color);
-        border-color: var(--jc-variant-border-color);
+        color: var(--jc-style-text-color);
+        background-color: var(--jc-style-bg-color);
+        border-color: var(--jc-style-border-color);
 
         text-decoration: none;
 
         cursor: pointer;
 
         &:hover:not(:disabled) {
-            background-color: var(--jc-variant-bg-hover-color);
+            background-color: var(--jc-style-bg-hover-color);
         }
 
         &:active:not(:disabled) {
-            background-color: var(--jc-variant-bg-active-color);
+            background-color: var(--jc-style-bg-active-color);
         }
 
         &:focus-visible {

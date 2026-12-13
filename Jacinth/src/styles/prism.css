@@ -1,0 +1,184 @@
+/******************************************************************************
+ * JACINTH | Prism Color Engine
+ *
+ * CSS-only color calculations providing contrast-aware foregrounds,
+ * backgrounds, borders, and interaction states.
+ *
+ * Standard appearance:
+ *   Contrast-constrained, tinted foregrounds with adaptive interactions.
+ *
+ * Text appearance:
+ *   Surface-aware, saturation-preserving foreground correction with
+ *   contrast-aware interaction overlays.
+ *
+ * Interaction colors are always calculated. Their application is the
+ * responsibility of the consuming component.
+ *
+ * Contrast calculations assume opaque sRGB source and surface colors.
+ *
+ * NAMING CONVENTION
+ * ---------------------------------------------------------------------------
+ * Public:  --jc-{domain}-{name}
+ * Private: --jce-{domain}-{classification}-{name}
+ *
+ * Prefixes:
+ *   jc            Public configuration, inputs, and outputs.
+ *   jce           Private engine implementation. Not for external use.
+ *
+ * Domains:
+ *   base          Foundational design values.
+ *   color         Palette and contextual color tokens.
+ *   style         Contextual styling inputs and outputs.
+ *   contrast      Luminance and contrast calculations.
+ *   interaction   Hover and active state calculations.
+ *
+ * Private classifications:
+ *   const         Fixed mathematical or implementation constant.
+ *   expr          Deferred expression requiring color channel context.
+ *   calc          Derived value independent of color channel context.
+ *   color         Intermediate color value, potentially registered.
+ *
+ * Value identifiers:
+ *   h             Hue
+ *   s             Saturation
+ *   l             HSL lightness
+ *   hs            Hue and saturation pair
+ *   r, g, b       RGB channels
+ *   y             Relative luminance
+ *   alpha         Alpha channel
+ *   ratio         Contrast ratio
+ *   factor        Unitless multiplier
+ *   offset        Amount of adjustment
+ *   min, max      Permissible boundaries
+ *   limit         Calculated constraint
+ *
+ * ENGINE RULES
+ * ---------------------------------------------------------------------------
+ * - Public configuration belongs in variables.css.
+ * - Private mathematical constants remain within Prism.
+ * - Classify variables by purpose, not CSS syntax.
+ * - Deferred channel expressions must remain untyped.
+ * - Registered properties are global and must be namespaced.
+ * - HSL lightness (l) and relative luminance (y) are not interchangeable.
+ * - Unattainable contrast targets use the best achievable contrast.
+ *****************************************************************************/
+
+jc-main {
+    /* Default contextual geometry tokens. */
+    --jc-style-border-width: var(--jc-base-border-width);
+    --jc-style-border-style: var(--jc-base-border-style);
+    --jc-style-corner-radius: var(--jc-base-corner-radius);
+
+    /* =====================================================================
+       SEMANTIC COLOR AND TONE SELECTION
+       Supply the contrast engine with an opaque semantic source color.
+       ===================================================================== */
+
+    [data-variant] {
+        --jc-style-hs: var(--jc-color-primary-hs);
+        --jc-style-l: var(--jc-color-base-l);
+        --jc-style-base-color: hsl(var(--jc-style-hs), var(--jc-style-l));
+    }
+
+    /* Match the semantic name alone or followed by a tonal suffix. */
+
+    [data-variant="primary"],
+    [data-variant^="primary-"] { --jc-style-hs: var(--jc-color-primary-hs); }
+
+    [data-variant="info"],
+    [data-variant^="info-"] { --jc-style-hs: var(--jc-color-info-hs); }
+
+    [data-variant="success"],
+    [data-variant^="success-"] { --jc-style-hs: var(--jc-color-success-hs); }
+
+    [data-variant="warning"],
+    [data-variant^="warning-"] { --jc-style-hs: var(--jc-color-warning-hs); }
+
+    [data-variant="danger"],
+    [data-variant^="danger-"] { --jc-style-hs: var(--jc-color-danger-hs); }
+
+    [data-variant="royal"],
+    [data-variant^="royal-"] { --jc-style-hs: var(--jc-color-royal-hs); }
+
+    [data-variant="neutral"],
+    [data-variant^="neutral-"] { --jc-style-hs: var(--jc-color-neutral-hs); }
+
+    /* Tone lightness comes from the public palette, not duplicate offsets. */
+
+    [data-variant$="-air"] { --jc-style-l: var(--jc-color-air-l); }
+    [data-variant$="-pale"] { --jc-style-l: var(--jc-color-pale-l); }
+    [data-variant$="-lt"] { --jc-style-l: var(--jc-color-lt-l); }
+    [data-variant$="-dk"] { --jc-style-l: var(--jc-color-dk-l); }
+    [data-variant$="-deep"] { --jc-style-l: var(--jc-color-deep-l); }
+    [data-variant$="-ink"] { --jc-style-l: var(--jc-color-ink-l); }
+
+    /* =====================================================================
+       APPEARANCE
+       contrast.css handles both standard and text appearances, including
+       the comparison surface and all five variant color outputs.
+       ===================================================================== */
+
+
+    /* =====================================================================
+       EDGES
+       Border geometry only; the contrast engine supplies border color.
+       ===================================================================== */
+
+    /* Explicit edge selection resets any inherited heavy border width. */
+    [data-edge] {
+        --jc-style-border-width: var(--jc-base-border-width);
+    }
+
+    [data-edge="none"] { --jc-style-border-style: none; }
+    [data-edge="dotted"] { --jc-style-border-style: dotted; }
+    [data-edge="dashed"] { --jc-style-border-style: dashed; }
+    [data-edge="solid"] { --jc-style-border-style: solid; }
+    [data-edge="double"] { --jc-style-border-style: double; }
+    [data-edge="groove"] { --jc-style-border-style: groove; }
+    [data-edge="ridge"] { --jc-style-border-style: ridge; }
+    [data-edge="inset"] { --jc-style-border-style: inset; }
+    [data-edge="outset"] { --jc-style-border-style: outset; }
+
+    [data-edge="heavy"] {
+        --jc-style-border-style: solid;
+        --jc-style-border-width: calc(var(--jc-base-border-width) * 2);
+    }
+
+
+    /* =====================================================================
+       CORNERS
+       Contextual radius is separate from the foundational radius token.
+       ===================================================================== */
+
+    [data-corner="sharp"] { --jc-style-corner-radius: 0; }
+    [data-corner="hard"] { --jc-style-corner-radius: 2px; }
+    [data-corner="default"] { --jc-style-corner-radius: var(--jc-base-corner-radius); }
+    [data-corner="comfy"] { --jc-style-corner-radius: 8px; }
+    [data-corner="pillow"] { --jc-style-corner-radius: 16px; }
+    [data-corner="none"] { --jc-style-corner-radius: 100%; }
+    [data-corner="pill"] { --jc-style-corner-radius: 9999px; }
+
+
+    /* =====================================================================
+       TYPOGRAPHY
+       Preserve existing attribute values and weights.
+       ===================================================================== */
+
+    [data-weight="normal"] { font-weight: 500; }
+    [data-weight="bold"] { font-weight: 600; }
+    [data-weight="bolder"] { font-weight: 800; }
+
+    [data-size="xx-small"] { font-size: xx-small; }
+    [data-size="x-small"] { font-size: x-small; }
+    [data-size="small"] { font-size: small; }
+    [data-size="medium"] { font-size: medium; }
+    [data-size="large"] { font-size: large; }
+    [data-size="x-large"] { font-size: x-large; }
+    [data-size="xx-large"] { font-size: xx-large; }
+    [data-size="xxx-large"] { font-size: xxx-large; }
+
+    /* Existing inheritance rule retained for compatibility. */
+    *:not([data-size]) {
+        font-size: inherit;
+    }
+}

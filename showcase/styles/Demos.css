@@ -30,8 +30,8 @@ jc-main {
         }
 
         .demos-nav-link[aria-current="page"] {
-            background-color: var(--jc-variant-bg-color);
-            border-color: var(--jc-variant-border-color);
+            background-color: var(--jc-style-bg-color);
+            border-color: var(--jc-style-border-color);
         }
     }
 

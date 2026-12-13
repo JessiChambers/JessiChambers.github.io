@@ -1,5 +1,5 @@
 import { DemoPage } from "../../components/DemoPage";
-import type { SemanticColor, ColorTone } from "../../../src";
+import type { SemanticColor, ColorTone } from "../../../Jacinth/src";
 
 const semanticColors: SemanticColor[] = [
     "primary",
@@ -44,7 +44,7 @@ export function ColorSystem() {
                                 className="semantic-palette-label"
                                 data-variant={color}
                                 style={{
-                                    color: `var(--jc-variant-text-color)`
+                                    color: `var(--jc-style-text-color)`
                                 }}
                             >
                                 {color}
@@ -59,7 +59,7 @@ export function ColorSystem() {
                                             <div
                                                 className="semantic-swatch-color"
                                                 style={{
-                                                    backgroundColor: `var(--jc-variant-bg-color)`
+                                                    backgroundColor: `var(--jc-style-bg-color)`
                                                 }}
                                                 title={token}
                                                 data-variant={token}

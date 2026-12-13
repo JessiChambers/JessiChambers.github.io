@@ -1,3 +1,12 @@
+/**
+ * JACINTH | Declarative Styling Types
+ *
+ * Shared TypeScript contracts for the styling attributes in attributes.css.
+ * Keep supported values synchronized with their CSS implementations.
+ *
+ * Components may consume all or a subset of the shared styling properties.
+ */
+
 export type SemanticColor =
     | "primary"
     | "info"
@@ -9,8 +18,10 @@ export type SemanticColor =
 
 export type ColorTone =
     | "air"
+    | "pale"
     | "lt"
     | "dk"
+    | "deep"
     | "ink";
 
 export type Variant =
@@ -18,7 +29,7 @@ export type Variant =
     | `${SemanticColor}-${ColorTone}`;
 
 export type Appearance =
-    | "invert"
+    | "default"
     | "text";
 
 export type Edge =
@@ -56,7 +67,7 @@ export type Size =
     | "xx-large"
     | "xxx-large";
 
-export interface VariantProps {
+export interface AttributeProps {
     variant?: Variant;
     appearance?: Appearance;
     edge?: Edge;

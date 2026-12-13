@@ -1,26 +1,29 @@
 import type { ComponentPropsWithoutRef } from "react";
-import type { VariantProps } from "../styles/variants";
+import type { AttributeProps } from "../styles/attributes";
 
-export interface LinkProps
-    extends ComponentPropsWithoutRef<"a">, VariantProps {
-    href: string;
-}
+export interface ButtonProps
+    extends ComponentPropsWithoutRef<"button">, AttributeProps {}
 
-export function Link({
+export function Button({
     variant = "primary",
     appearance,
     corner,
     edge,
     size,
     weight,
+    disabled,
     className,
+    type = "button",
     children,
     ...props
-}: LinkProps) {
+}: ButtonProps) {
     return (
-        <a
+        <button
             {...props}
+            type={type}
             className={["jc-button", className].filter(Boolean).join(" ")}
+            disabled={disabled}
+            data-disabled={disabled || undefined}
             data-variant={variant}
             data-appearance={appearance}
             data-corner={corner}
@@ -29,6 +32,6 @@ export function Link({
             data-weight={weight}
         >
             {children}
-        </a>
+        </button>
     );
 }

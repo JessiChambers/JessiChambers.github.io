@@ -1,5 +1,6 @@
 @import "./variables.css";
 @import "./base.css";
-@import "./variants.css";
+@import "./prism.css";
+@import "./attributes.css";
 
 @import "./Button.css";

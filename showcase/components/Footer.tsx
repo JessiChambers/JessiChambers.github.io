@@ -1,4 +1,4 @@
-import { Link } from "../../src";
+import { Link } from "../../Jacinth/src";
 
 export function Footer() {
     return (

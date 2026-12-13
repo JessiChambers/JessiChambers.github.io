@@ -1,0 +1,157 @@
+/******************************************************************************
+ * JACINTH | Declarative Styling
+ *
+ * Translates HTML data attributes into contextual styling properties.
+ * Supplies color inputs to Prism without duplicating its calculations.
+ *
+ * Supported attributes:
+ *   data-variant      Semantic color and optional tone.
+ *   data-appearance   Standard (default) or text.
+ *   data-edge         Border width and style.
+ *   data-corner       Border radius.
+ *   data-weight       Font weight.
+ *   data-size         Font size.
+ *
+ * Contextual styling variables use the --jc-style- namespace.
+ * Foundational design tokens should not be reassigned by these attributes.
+ *
+ * Size and weight may propagate through descendants by inheritance.
+ * Components determine which contextual styles they consume.
+ *****************************************************************************/
+ 
+jc-main {
+    --jc-style-border-width: var(--jc-base-border-width);
+    --jc-style-border-style: var(--jc-base-border-style);
+
+    [data-edge="none"] { --jc-style-border-style: none; }
+    [data-edge="dotted"] { --jc-style-border-style: dotted; }
+    [data-edge="dashed"] { --jc-style-border-style: dashed; }
+    [data-edge="solid"] { --jc-style-border-style: solid; }
+    [data-edge="double"] { --jc-style-border-style: double; }
+    [data-edge="groove"] { --jc-style-border-style: groove; }
+    [data-edge="ridge"] { --jc-style-border-style: ridge; }
+    [data-edge="inset"] { --jc-style-border-style: inset; }
+    [data-edge="outset"] { --jc-style-border-style: outset; }
+
+    [data-corner="sharp"] {--jc-base-corner-radius: 0; }
+    [data-corner="hard"] {--jc-base-corner-radius: 2px; }
+    [data-corner="default"] {--jc-base-corner-radius: 4px; }
+    [data-corner="comfy"] {--jc-base-corner-radius: 8px; }
+    [data-corner="pillow"] {--jc-base-corner-radius: 16px; }
+    [data-corner="none"] {--jc-base-corner-radius: 100%; }
+    [data-corner="pill"] {--jc-base-corner-radius: 9999px; }
+
+    [data-variant] {
+        --jc-style-hs: var(--jc-color-primary-hs);
+        --jc-style-l: 50%;
+
+        --jc-style-text-l: calc(var(--jc-style-l) + 45%);
+        --jc-style-bg-l: var(--jc-style-l);
+        --jc-style-bg-hover-l: calc(var(--jc-style-bg-l) - 5%);
+        --jc-style-bg-active-l: calc(var(--jc-style-bg-l) - 10%);
+
+        --jc-style-text-color: hsl(var(--jc-style-hs), var(--jc-style-text-l));
+        --jc-style-bg-color: hsl(var(--jc-style-hs), var(--jc-style-bg-l));
+        --jc-style-bg-hover-color: hsl(var(--jc-style-hs), var(--jc-style-bg-hover-l));
+        --jc-style-bg-active-color: hsl(var(--jc-style-hs), var(--jc-style-bg-active-l));
+
+        --jc-style-border-color: var(--jc-style-bg-color);
+    }
+
+    [data-variant$="-air"] {
+        --jc-style-bg-l: calc(var(--jc-style-l) + 40%);
+        --jc-style-text-l: calc(var(--jc-style-l) - 20%);
+    }
+
+    [data-variant$="-lt"] {
+        --jc-style-bg-l: calc(var(--jc-style-l) + 20%);
+        --jc-style-text-l: calc(var(--jc-style-l) - 40%);
+    }
+
+    [data-variant$="-dk"] {
+        --jc-style-bg-l: calc(var(--jc-style-l) - 20%);
+    }
+
+    [data-variant$="-ink"] {
+        --jc-style-bg-l: calc(var(--jc-style-l) - 40%);
+    }
+
+    [data-variant*="primary"] { --jc-style-hs: var(--jc-color-primary-hs); }
+    [data-variant*="info"] { --jc-style-hs: var(--jc-color-info-hs); }
+    [data-variant*="success"] { --jc-style-hs: var(--jc-color-success-hs); }
+    [data-variant*="warning"] { --jc-style-hs: var(--jc-color-warning-hs); }
+    [data-variant*="danger"] { --jc-style-hs: var(--jc-color-danger-hs); }
+    [data-variant*="neutral"] { --jc-style-hs: var(--jc-color-neutral-hs); }
+    [data-variant*="royal"] { --jc-style-hs: var(--jc-color-royal-hs); }
+
+    [data-appearance="invert"] {
+        --jc-style-bg-color: hsl(var(--jc-style-hs), calc(var(--jc-style-bg-l) + 30%));
+        --jc-style-text-color: hsl(var(--jc-style-hs), calc(var(--jc-style-bg-l) - 20%));
+        --jc-style-bg-hover-color: hsl(var(--jc-style-hs), calc(var(--jc-style-bg-l) + 35%));
+        --jc-style-bg-active-color: hsl(var(--jc-style-hs), calc(var(--jc-style-bg-l) + 40%));
+    }
+
+    [data-appearance="text"] {
+        --jc-style-bg-color: transparent;
+        --jc-style-text-color: hsl(var(--jc-style-hs), var(--jc-style-bg-l));
+        --jc-style-bg-hover-color: hsla(var(--jc-color-neutral-hs), 50%, 10%);
+        --jc-style-bg-active-color: hsla(var(--jc-color-neutral-hs), 50%, 20%);
+    }
+
+    [data-edge] {
+        --jc-style-border-color: hsl(var(--jc-style-hs), calc(var(--jc-style-bg-l) - 20%));
+    }
+
+    [data-edge="heavy"] {
+        --jc-style-border-style: solid;
+        --jc-style-border-width: calc(var(--jc-base-border-width) * 2);
+    }
+
+    [data-weight="normal"] {
+        font-weight: 500;
+    }
+
+    [data-weight="bold"] {
+        font-weight: 600;
+    }
+
+    [data-weight="bolder"] {
+        font-weight: 800;
+    }
+
+    [data-size="xx-small"] {
+        font-size: xx-small;
+    }
+
+    [data-size="x-small"] {
+        font-size: x-small;
+    }
+
+    [data-size="small"] {
+        font-size: small;
+    }
+
+    [data-size="medium"] {
+        font-size: medium;
+    }
+
+    [data-size="large"] {
+        font-size: large;
+    }
+
+    [data-size="x-large"] {
+        font-size: x-large;
+    }
+
+    [data-size="xx-large"] {
+        font-size: xx-large;
+    }
+
+    [data-size="xxx-large"] {
+        font-size: xxx-large;
+    }
+
+    *:not([data-size]) {
+        font-size: inherit;
+    }
+}

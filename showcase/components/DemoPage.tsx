@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from "react";
-import { Button } from "../../src";
+import { Button } from "../../Jacinth/src";
 
 export interface DemoPageProps {
     title: string;

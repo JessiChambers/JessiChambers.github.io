@@ -5,6 +5,7 @@ jc-main {
         display: flex;
         flex-direction: column;
         gap: 1em;
+        width: 100%;
 
         h2, h3, h4 {
             margin: 0;
@@ -23,14 +24,17 @@ jc-main {
         justify-content: space-between;
         flex-wrap: wrap;
         gap: 0.5em;
+        width: 100%;
+    }
+
+    .foundational-palette-header {
+        display: flex;
+        justify-content: space-between;
     }
 
     .theme-base-colors {
         display: grid;
-        grid-template-columns: repeat(
-            auto-fit,
-            minmax(min(100%, 4em), 1fr)
-        );
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 0.5em;
     }
 
@@ -95,10 +99,7 @@ jc-main {
 
     .theme-assignments {
         display: grid;
-        grid-template-columns: repeat(
-            auto-fit,
-            minmax(min(100%, 5.5em), 1fr)
-        );
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 0.5em;
 
         label {
@@ -113,7 +114,6 @@ jc-main {
             flex: 1;
             min-width: 5em;
             max-width: 100%;
-            margin-left: auto;
             padding: 0.25em;
 
             border: 1px solid var(--jc-color-input-border);
@@ -122,10 +122,29 @@ jc-main {
         }
     }
 
+    .theme-semantic-assignment {
+        display: flex;
+        flex-direction: column;
+    }
+
     .theme-assignment-swatch {
         width: 1em;
         height: 1em;
         flex-shrink: 0;
         border-radius: var(--jc-base-corner-radius);
+    }
+
+    @container prismThemeBuilder (max-width: 280px) {
+        .theme-base-colors,
+        .theme-assignments {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @container prismThemeBuilder (max-width: 180px) {
+        .theme-base-colors,
+        .theme-assignments {
+            grid-template-columns: minmax(0, 1fr);
+        }
     }
 }

@@ -1,37 +1,47 @@
 jc-main {
     .prism-workspace {
         container: prismWorkspace / inline-size;
+
+        display: flex;
+        flex-direction: column;
+        gap: 1.5em;
+
         width: 100%;
         min-width: 0;
     }
 
-    .prism-layout {
+    .prism-panel-group {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         align-items: start;
         gap: 1em;
 
-        &[data-builder-open] {
-            grid-template-columns:
-                minmax(0, 1fr)
-                minmax(16rem, 22rem);
+        > * {
+            min-width: 0;
+        }
+
+        > [hidden] {
+            display: none;
         }
     }
 
-    .prism-preview {
-        min-width: 0;
+    .prism-section-header {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5em;
+
+        h2 {
+            margin: 0;
+        }
     }
 
     .prism-builder {
         min-width: 0;
-        padding: 1em;
 
         background-color: var(--jc-color-interactable-bg);
         --jc-color-text-surface: var(--jc-color-interactable-bg);
-
-        border: var(--jc-base-border-width)
-            var(--jc-base-border-style)
-            var(--jc-color-border-lt);
 
         border-radius: var(--jc-base-corner-radius);
 
@@ -40,7 +50,7 @@ jc-main {
         }
 
         h2 {
-            margin-top: 0;
+            margin: 0;
         }
     }
 
@@ -60,10 +70,7 @@ jc-main {
         flex-direction: column;
         gap: 1rem;
 
-        padding: 1rem;
         background-color: var(--jc-color-interactable-bg);
-        border: var(--jc-base-border-width) solid
-            var(--jc-color-border-lt);
         border-radius: var(--jc-base-corner-radius);
     }
 
@@ -106,12 +113,21 @@ jc-main {
         align-content: center;
     }
 
-    @container prismWorkspace (max-width: 800px) {
-        .prism-layout[data-builder-open] {
-            grid-template-columns: minmax(0, 1fr);
+    aside .jc-card {
+        height: 100%;
+    }
 
-            .prism-preview {
-                display: none;
+    @container prismWorkspace (min-width: 801px) {
+        .prism-panel-group[data-panel-open] {
+            grid-template-columns:
+                minmax(0, 1fr)
+                minmax(16rem, 22rem);
+
+            align-items: stretch;
+
+            > aside {
+                contain: size;
+                overflow: auto;
             }
         }
     }

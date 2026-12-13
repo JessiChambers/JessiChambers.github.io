@@ -1,0 +1,109 @@
+jc-main {
+    .prism-overview {
+        container: prismOverview / inline-size;
+        display: flex;
+        flex-direction: column;
+        gap: 1em;
+
+        h2, h3, p {
+            margin: 0;
+        }
+
+        h2:not(:first-child) {
+            margin-top: 0.75em;
+        }
+    }
+
+    .prism-architecture {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.75em;
+
+        width: 100%;
+        max-width: 64rem;
+        margin-inline: auto;
+    }
+
+    .prism-architecture-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75em;
+        padding: 1.25em;
+
+        background-color: var(--jc-color-interactable-bg);
+        border: 1px solid var(--jc-color-border-lt);
+        border-radius: var(--jc-base-corner-radius);
+
+        text-align: center;
+
+        i {
+            font-size: xx-large;
+            color: var(--jc-color-royal);
+        }
+
+        p {
+            font-size: small;
+            line-height: 1.5;
+        }
+    }
+
+    .prism-code-header {
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+
+        h2 {
+            margin: 0;
+        }
+    }
+
+    .prism-code-examples {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5em;
+        overflow: hidden;
+
+        section {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75em;
+            min-width: 0;
+        }
+
+        h3, p {
+            margin: 0;
+        }
+
+        pre {
+            margin: 0;
+            min-width: 0;
+            overflow: auto;
+            padding: 0.75em;
+            background-color: hsl(0, 0%, 10%);
+            color: white;
+            border-radius: var(--jc-base-corner-radius);
+            font-family: ui-monospace, monospace;
+            font-size: small;
+        }
+
+        pre, code {
+            font-family: monospace;
+            font-size: small;
+        }
+    }
+
+    @container prismOverview (max-width: 800px) {
+        .prism-architecture {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            max-width: 32rem;
+        }
+    }
+
+    @container prismOverview (max-width: 400px) {
+        .prism-architecture {
+            grid-template-columns: minmax(0, 1fr);
+            max-width: 16rem;
+        }
+    }
+}

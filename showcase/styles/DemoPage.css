@@ -1,11 +1,17 @@
 jc-main {
     .demo-page {
-        container: demoPage / inline-size;
         width: 100%;
         min-width: 0;
     }
 
     .demo-page-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background-color: var(--jc-color-royal-air);
+        padding: 0.5em 1.5em;
+        border-bottom: 1px solid var(--jc-color-border-lt);
+
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -15,18 +21,12 @@ jc-main {
         h1 {
             margin: 0;
             color: var(--jc-color-royal-dk);
+            font-size: clamp(1em, 5vw, 2em);
         }
     }
 
-    .demo-page-actions {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 0.5em;
-
-        &:empty {
-            display: none;
-        }
+    .demo-page-content {
+        padding: 0 1.5em 1em 1.5em;
     }
 
     .demo-description {
@@ -37,41 +37,5 @@ jc-main {
         display: flex;
         align-items: flex-start;
         gap: 1rem;
-    }
-
-    .demo-preview {
-        flex: 1;
-        min-width: 0;
-    }
-
-    .demo-code {
-        width: 40%;
-        min-width: 0;
-        overflow: auto;
-        padding: 1rem;
-
-        background-color: var(--jc-color-neutral-ink);
-        color: var(--jc-color-neutral-air);
-        border-radius: var(--jc-base-corner-radius);
-
-        &[hidden] {
-            display: none;
-        }
-
-        pre {
-            margin: 0;
-            overflow: auto;
-        }
-    }
-
-    @container demoPage (max-width: 800px) {
-        .demo-page-body {
-            flex-direction: column;
-        }
-
-        .demo-preview,
-        .demo-code {
-            width: 100%;
-        }
     }
 }

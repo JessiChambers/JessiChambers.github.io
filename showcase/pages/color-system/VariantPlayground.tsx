@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import {
     Button,
+    Card,
     type Appearance,
     type ColorTone,
     type Corner,
@@ -15,6 +16,7 @@ import { defaultTheme, type Theme } from "./theme";
 interface VariantPlaygroundProps {
     theme: Theme;
     builderOpen?: boolean;
+    actions?: ReactNode;
 }
 
 type PreviewState = "default" | "hover" | "active";
@@ -140,7 +142,7 @@ function PlaygroundSelect<T extends string>({
     );
 }
 
-export function VariantPlayground({ theme, builderOpen }: VariantPlaygroundProps) {
+export function VariantPlayground({ theme, builderOpen, actions }: VariantPlaygroundProps) {
     const [settings, setSettings] = useState(defaultSettings);
     const [ratios, setRatios] = useState<Ratios>(emptyRatios);
     const [copyStatus, setCopyStatus] = useState("");
@@ -216,88 +218,101 @@ export function VariantPlayground({ theme, builderOpen }: VariantPlaygroundProps
     }
 
     return (
-        <section className="variant-playground" aria-label="Prism styling playground">
-            <div className="playground-heading">
-                <h2>Styling Playground</h2>
-                <Button variant="royal-air" appearance="text" size="small"
-                    onClick={() => { setSettings(defaultSettings); setCopyStatus(""); }}>
-                    Reset
-                </Button>
-            </div>
-            <p>Explore Jacinth's styling attributes and see Prism maintain text contrast across interaction states.</p>
-
-            <div className="playground-surface" ref={previewRef} style={previewStyle}>
-                <Button
-                    className="playground-example"
-                    data-preview-state={settings.state}
-                    variant={variant}
-                    appearance={settings.appearance || undefined}
-                    corner={settings.corner}
-                    edge={settings.edge}
-                    size={settings.size}
-                    weight={settings.weight}
-                >
-                    Example Button
-                </Button>
-            </div>
-            <span ref={probeRef} className="playground-color-probe" aria-hidden="true" />
-
-            <div className="playground-state-controls" role="group" aria-label="Preview state">
-                {previewStates.map(state => (
-                    <Button key={state} variant="royal-air" size="small"
-                        aria-pressed={settings.state === state}
-                        onClick={() => update("state", state)}>
-                        {state === "default" ? "Default / Live" : state}
+        <Card
+            header = {
+                <div className="playground-heading">
+                    <h2>Styling Playground</h2>
+                    {actions}
+                </div>
+            }>
+            <section className="variant-playground" aria-label="Prism styling playground">
+                <div className="playground-desc-header">
+                    <p>Explore Jacinth's styling attributes and see Prism maintain text contrast across interaction states.</p>
+                    <Button
+                        variant="neutral-air"
+                        appearance="text"
+                        corner="pill"
+                        size="small"
+                        onClick={() => { setSettings(defaultSettings); setCopyStatus(""); }}
+                    >
+                        <i className="fa-solid fa-rotate-left" />
+                        <div>Reset</div>
                     </Button>
-                ))}
-            </div>
+                </div>
 
-            <div className="playground-contrast" aria-label="Computed text contrast">
-                {previewStates.map(state => {
-                    const ratio = ratios[state];
-                    return (
-                        <div className="playground-contrast-result" key={state}>
-                            <span>{state}</span>
-                            <strong>{ratio === null ? "—" : `${ratio.toFixed(2)}:1`}</strong>
-                            <small>{ratio === null ? "Unavailable" : ratio >= 4.5 ? "AA pass" : "Below AA"}</small>
-                        </div>
-                    );
-                })}
-            </div>
-            <p className="playground-note">Measured from the computed colors. AA normal-text threshold: 4.5:1.</p>
+                <div className="playground-surface" ref={previewRef} style={previewStyle}>
+                    <Button
+                        className="playground-example"
+                        data-preview-state={settings.state}
+                        variant={variant}
+                        appearance={settings.appearance || undefined}
+                        corner={settings.corner}
+                        edge={settings.edge}
+                        size={settings.size}
+                        weight={settings.weight}
+                    >
+                        Example Button
+                    </Button>
+                </div>
+                <span ref={probeRef} className="playground-color-probe" aria-hidden="true" />
 
-            <div className="playground-controls">
-                <PlaygroundSelect label="Semantic color" value={settings.semantic}
-                    options={semanticColors} onChange={value => update("semantic", value)} />
-                <PlaygroundSelect label="Tone" value={settings.tone}
-                    options={tones} getLabel={value => toneLabels[value]} onChange={value => update("tone", value)} />
-                <PlaygroundSelect label="Appearance" value={settings.appearance}
-                    options={["", "text"] as const} getLabel={value => value || "Standard"}
-                    onChange={value => update("appearance", value)} />
-                <PlaygroundSelect label="Surface" value={settings.surface}
-                    options={Object.keys(surfaces) as Surface[]} getLabel={value => surfaces[value].label}
-                    onChange={value => update("surface", value)} />
-                <PlaygroundSelect label="Corner" value={settings.corner}
-                    options={corners} onChange={value => update("corner", value)} />
-                <PlaygroundSelect label="Edge" value={settings.edge}
-                    options={edges} onChange={value => update("edge", value)} />
-                <PlaygroundSelect label="Size" value={settings.size}
-                    options={sizes} onChange={value => update("size", value)} />
-                <PlaygroundSelect label="Weight" value={settings.weight}
-                    options={weights} onChange={value => update("weight", value)} />
-            </div>
+                <div className="playground-state-controls" role="group" aria-label="Preview state">
+                    {previewStates.map(state => (
+                        <Button key={state} variant="royal-air" size="small"
+                            aria-pressed={settings.state === state}
+                            onClick={() => update("state", state)}>
+                            {state === "default" ? "Default / Live" : state}
+                        </Button>
+                    ))}
+                </div>
 
-            <div className="playground-heading">
-                <h3>Component Usage</h3>
-                <Button variant="royal-air" appearance="text" size="small" onClick={copySnippet}>
-                    Copy
-                </Button>
-            </div>
-            <span role="status" className="playground-note" hidden={!copyStatus}>{copyStatus}</span>
-            <pre className="playground-code"><code>{snippet}</code></pre>
-            {settings.appearance === "text" && (
-                <p className="playground-note">For custom opaque surfaces, set --jc-color-text-surface to the actual background color.</p>
-            )}
-        </section>
+                <div className="playground-contrast" aria-label="Computed text contrast">
+                    {previewStates.map(state => {
+                        const ratio = ratios[state];
+                        return (
+                            <div className="playground-contrast-result" key={state}>
+                                <span>{state}</span>
+                                <strong>{ratio === null ? "—" : `${ratio.toFixed(2)}:1`}</strong>
+                                <small>{ratio === null ? "Unavailable" : ratio >= 4.5 ? "AA pass" : "Below AA"}</small>
+                            </div>
+                        );
+                    })}
+                </div>
+                <p className="playground-note">Measured from the computed colors. AA normal-text threshold: 4.5:1.</p>
+
+                <div className="playground-controls">
+                    <PlaygroundSelect label="Semantic color" value={settings.semantic}
+                        options={semanticColors} onChange={value => update("semantic", value)} />
+                    <PlaygroundSelect label="Tone" value={settings.tone}
+                        options={tones} getLabel={value => toneLabels[value]} onChange={value => update("tone", value)} />
+                    <PlaygroundSelect label="Appearance" value={settings.appearance}
+                        options={["", "text"] as const} getLabel={value => value || "Standard"}
+                        onChange={value => update("appearance", value)} />
+                    <PlaygroundSelect label="Surface" value={settings.surface}
+                        options={Object.keys(surfaces) as Surface[]} getLabel={value => surfaces[value].label}
+                        onChange={value => update("surface", value)} />
+                    <PlaygroundSelect label="Corner" value={settings.corner}
+                        options={corners} onChange={value => update("corner", value)} />
+                    <PlaygroundSelect label="Edge" value={settings.edge}
+                        options={edges} onChange={value => update("edge", value)} />
+                    <PlaygroundSelect label="Size" value={settings.size}
+                        options={sizes} onChange={value => update("size", value)} />
+                    <PlaygroundSelect label="Weight" value={settings.weight}
+                        options={weights} onChange={value => update("weight", value)} />
+                </div>
+
+                <div className="playground-heading">
+                    <h3>Component Usage</h3>
+                    <Button variant="royal-air" appearance="text" size="small" onClick={copySnippet}>
+                        Copy
+                    </Button>
+                </div>
+                <span role="status" className="playground-note" hidden={!copyStatus}>{copyStatus}</span>
+                <pre className="playground-code"><code>{snippet}</code></pre>
+                {settings.appearance === "text" && (
+                    <p className="playground-note">For custom opaque surfaces, set --jc-color-text-surface to the actual background color.</p>
+                )}
+            </section>
+        </Card>
     );
 }

@@ -1,10 +1,11 @@
 import { DemoPage } from "../../components/DemoPage";
 import type { SemanticColor, ColorTone } from "../../../Jacinth/src";
 import { useId, useState } from "react";
-import { Button } from "../../../Jacinth/src";
+import { Button, Card } from "../../../Jacinth/src";
 import { defaultTheme, getThemeStyles } from "./theme";
 import { ThemeBuilder } from "./ThemeBuilder";
 import { VariantPlayground } from "./VariantPlayground";
+import { PrismCode, PrismOverview } from "./PrismOverview";
 
 const semanticColors:  { colorLabel: string; color: SemanticColor | "" }[] = [
     { colorLabel: "Primary", color: "primary" },
@@ -29,36 +30,48 @@ const tones: { toneLabel: string; tone: ColorTone | "" }[] = [
 export function ColorSystem() {
     const [showBuilder, setShowBuilder] = useState(false);
     const [theme, setTheme] = useState(defaultTheme);
+    const [showCode, setShowCode] = useState(false);
+    const codeId = useId();
 
     const builderId = useId();
+
+    const description = `A framework-independent CSS color engine that transforms
+                         foundational colors into dynamic semantic palettes,
+                         contrast-aware foregrounds, and adaptive interaction 
+                         states — without JavaScript-driven color calculations.`;
 
     return (
         <DemoPage
             title="Prism Color Engine"
-            description="A calculation-driven, framework-independent color and styling system."
-            actions={
-                <Button
-                    variant="royal-air"
-                    aria-expanded={showBuilder}
-                    aria-controls={builderId}
-                    onClick={() => setShowBuilder(prev => !prev)}
-                >
-                    {showBuilder ? "Close Builder" : "Theme Builder"}
-                </Button>
-            }
-        >
+            description={description}>
             <div
                 className="prism-workspace"
                 data-jc-theme
-                style={getThemeStyles(theme)}
-            >
+                style={getThemeStyles(theme)}>
                 <div
-                    className="prism-layout"
-                    data-builder-open={showBuilder || undefined}
-                >
-                    <div className="prism-preview">
+                    className="prism-panel-group"
+                    data-panel-open={showBuilder || undefined}>
+                    <Card
+                        header= {
+                            <div className="prism-section-header">
+                                <h2>Semantic Palette</h2>
+
+                                <Button
+                                    variant="royal"
+                                    appearance="text"
+                                    aria-label={showBuilder
+                                        ? "Hide Theme Builder"
+                                        : "Show Theme Builder"}
+                                    aria-expanded={showBuilder}
+                                    aria-controls={builderId}
+                                    onClick={() => setShowBuilder(prev => !prev)}>
+                                    <i
+                                        className="fa-light fa-sliders"
+                                        aria-hidden="true"/>
+                                </Button>
+                            </div>
+                        }>
                         <section className="color-system">
-                            <h2>Semantic Palette</h2>
                             <div className="semantic-palette">
                                 <div className="semantic-palette-tone-headers">
                                     {tones.map(({ toneLabel, tone }) => {
@@ -91,12 +104,7 @@ export function ColorSystem() {
                             ))}
                             </div>
                         </section>
-
-                        <VariantPlayground
-                            theme={theme}
-                            builderOpen={showBuilder}
-                        />
-                    </div>
+                    </Card>
 
                     <aside
                         id={builderId}
@@ -107,9 +115,47 @@ export function ColorSystem() {
                         <ThemeBuilder
                             theme={theme}
                             onChange={setTheme}
+                            onCloseClicked={() => {setShowBuilder(false)}}
                         />
                     </aside>
                 </div>
+                <div
+                    className="prism-panel-group"
+                    data-panel-open={showCode || undefined}
+                >
+                    <VariantPlayground
+                        theme={theme}
+                        builderOpen={showBuilder}
+                        actions={
+                            <Button
+                                variant="royal"
+                                appearance="text"
+                                aria-label={showCode
+                                    ? "Hide Code"
+                                    : "Show Code"}
+                                aria-expanded={showCode}
+                                aria-controls={codeId}
+                                onClick={() => setShowCode(prev => !prev)}
+                            >
+                                <i
+                                    className="fa-light fa-code"
+                                    aria-hidden="true"
+                                />
+                            </Button>
+                        }
+                    />
+
+                    <aside
+                        id={codeId}
+                        className="prism-code-panel"
+                        aria-label="Implementation examples"
+                        hidden={!showCode}
+                    >
+                        <PrismCode onCloseClicked={() => {setShowCode(false)}} />
+                    </aside>
+                </div>
+
+                <PrismOverview />
             </div>
         </DemoPage>
     );

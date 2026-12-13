@@ -9,7 +9,7 @@ jc-main {
 
         border-width: var(--jc-variant-border-width);
         border-style: var(--jc-variant-border-style);
-        border-radius: var(--jc-corner);
+        border-radius: var(--jc-base-corner-radius);
 
         color: var(--jc-variant-text-color);
         background-color: var(--jc-variant-bg-color);

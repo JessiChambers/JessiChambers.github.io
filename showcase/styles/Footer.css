@@ -34,7 +34,7 @@ jc-main {
 
             a {
                 padding: 0.5em 0.75em;
-                border-radius: var(--jc-corner);
+                border-radius: var(--jc-base-corner-radius);
 
                 &:hover {
                     color: var(--jc-color-primary-dk);

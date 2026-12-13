@@ -14,7 +14,7 @@ jc-main {
         background-color: var(--jc-color-interactable-bg);
         border: var(--jc-base-border-width) solid
             var(--jc-color-border-lt);
-        border-radius: var(--jc-corner);
+        border-radius: var(--jc-base-corner-radius);
     }
 
     .semantic-palette-row,
@@ -50,7 +50,7 @@ jc-main {
 
     .semantic-swatch-color {
         height: 3rem;
-        border-radius: var(--jc-corner);
+        border-radius: var(--jc-base-corner-radius);
     }
 
     @container colorSystem (max-width: 500px) {

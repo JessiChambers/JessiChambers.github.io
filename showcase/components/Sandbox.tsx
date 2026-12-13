@@ -1,6 +1,11 @@
 export function Sandbox() {
     return (
         <div className="jc-sandbox">
+            <div style={{display: "flex", alignContent: "center", gap: "0.5em"}}>
+                <input id="is-text" type="checkbox" style={{margin: "auto 0"}}/>
+                <label htmlFor="is-text" style={{marginBottom: "3px"}}>Text Appearance</label>
+            </div>
+
             <div className="row">
                 <button className="btn-Primary-Air">Primary</button>
                 <button className="btn-Info-Air">Info</button>

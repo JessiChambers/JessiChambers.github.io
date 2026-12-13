@@ -40,7 +40,7 @@ jc-main {
 
         background-color: var(--jc-color-neutral-ink);
         color: var(--jc-color-neutral-air);
-        border-radius: var(--jc-corner);
+        border-radius: var(--jc-base-corner-radius);
 
         &[hidden] {
             display: none;

@@ -12,13 +12,13 @@ jc-main {
     [data-edge="inset"] { --jc-variant-border-style: inset; }
     [data-edge="outset"] { --jc-variant-border-style: outset; }
 
-    [data-corner="sharp"] {--jc-corner: 0; }
-    [data-corner="hard"] {--jc-corner: 2px; }
-    [data-corner="default"] {--jc-corner: 4px; }
-    [data-corner="comfy"] {--jc-corner: 8px; }
-    [data-corner="pillow"] {--jc-corner: 16px; }
-    [data-corner="none"] {--jc-corner: 100%; }
-    [data-corner="pill"] {--jc-corner: 9999px; }
+    [data-corner="sharp"] {--jc-base-corner-radius: 0; }
+    [data-corner="hard"] {--jc-base-corner-radius: 2px; }
+    [data-corner="default"] {--jc-base-corner-radius: 4px; }
+    [data-corner="comfy"] {--jc-base-corner-radius: 8px; }
+    [data-corner="pillow"] {--jc-base-corner-radius: 16px; }
+    [data-corner="none"] {--jc-base-corner-radius: 100%; }
+    [data-corner="pill"] {--jc-base-corner-radius: 9999px; }
 
     [data-variant] {
         --jc-variant-hs: var(--jc-color-primary-hs);

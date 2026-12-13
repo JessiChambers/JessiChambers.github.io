@@ -1,19 +1,19 @@
 export function Sandbox() {
     return (
-        <div className="jc-sandbox">
+        <div className="jc-sandbox" data-prism>
             <div style={{display: "flex", alignContent: "center", gap: "0.5em"}}>
                 <input id="is-text" type="checkbox" style={{margin: "auto 0"}}/>
                 <label htmlFor="is-text" style={{marginBottom: "3px"}}>Text Appearance</label>
             </div>
 
             <div className="row">
-                <button className="btn-Primary-Air">Primary</button>
+                <button className="btn-Primary-Air" data-prism>Primary</button>
                 <button className="btn-Info-Air">Info</button>
                 <button className="btn-Success-Air">Success</button>
                 <button className="btn-Warning-Air">Warning</button>
                 <button className="btn-Danger-Air">Danger</button>
                 <button className="btn-Royal-Air">Royal</button>
-                <button className="btn-Neutral-Air">Neutral</button>
+                <button className="btn-Neutral-Air" data-prism>Neutral</button>
             </div>
 
             <div className="row">
@@ -37,7 +37,7 @@ export function Sandbox() {
             </div>
             
             <div className="row">
-                <button className="btn-Primary">Primary</button>
+                <button className="btn-Primary" data-prism>Primary</button>
                 <button className="btn-Info">Info</button>
                 <button className="btn-Success">Success</button>
                 <button className="btn-Warning">Warning</button>

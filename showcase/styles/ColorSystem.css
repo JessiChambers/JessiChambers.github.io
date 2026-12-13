@@ -115,6 +115,11 @@ jc-main {
 
     aside .jc-card {
         height: 100%;
+        overflow: hidden;
+
+        .jc-card-body {
+            overflow: auto;
+        }
     }
 
     @container prismWorkspace (min-width: 801px) {

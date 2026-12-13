@@ -59,7 +59,7 @@ export function ThemeBuilder({
                     size="small"
                     onClick={() => onChange(defaultTheme)}
                 >
-                    <i className="fa-solid fa-rotate-left" data-weight="bolder" />
+                    <i className="fa-solid fa-rotate-left" />
                     <div>Reset</div>
                 </Button>
             </div>

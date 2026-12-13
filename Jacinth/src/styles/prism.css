@@ -101,6 +101,7 @@ jc-main {
     --jce-contrast-const-carrier-direction-step: 0.25;
     --jce-contrast-const-carrier-check-flag: 0.5;
     --jce-contrast-const-search-safety-offset: 0.25;
+    --jce-contrast-const-search-threshold: 0.09375;
 
     /* Standard interaction direction encoding and decoding. */
     --jce-interaction-const-lighten-alpha: 0.75;
@@ -334,7 +335,7 @@ jc-main :where(:is([data-variant], [data-prism], [data-prism] *)[data-appearance
         ))
     );
     --jce-contrast-expr-carrier-alpha: mod(alpha, var(--jce-contrast-const-carrier-check-flag));
-    --jce-contrast-expr-search-active: clamp(0, sign(var(--jce-contrast-expr-carrier-alpha) - var(--jce-contrast-const-carrier-unit)), 1);
+    --jce-contrast-expr-search-active: clamp(0, sign(var(--jce-contrast-expr-carrier-alpha) - var(--jce-contrast-const-search-threshold)), 1);
     --jce-contrast-expr-search-direction: round(down, calc(var(--jce-contrast-expr-carrier-alpha) / var(--jce-contrast-const-carrier-direction-step)), 1);
     --jce-contrast-expr-search-target: calc((1 / var(--jce-contrast-const-carrier-unit)) * (
         var(--jce-contrast-expr-carrier-alpha) - var(--jce-contrast-const-carrier-dark-base) - var(--jce-contrast-const-carrier-direction-step) * var(--jce-contrast-expr-search-direction)

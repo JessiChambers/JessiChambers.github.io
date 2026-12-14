@@ -46,7 +46,6 @@ export function Landing() {
                     href="#/demos"
                     variant="royal-air"
                     edge="solid"
-                    corner="pill"
                 >Demos</Link>
             </div>
         </div>

@@ -71,7 +71,6 @@ export function ThemeBuilder({
                         <Button
                             variant="neutral-air"
                             appearance="text"
-                            corner="pill"
                             size="small"
                             onClick={() => onChange(defaultTheme)}
                         >

@@ -231,7 +231,6 @@ export function VariantPlayground({ theme, builderOpen, actions }: VariantPlaygr
                     <Button
                         variant="neutral-air"
                         appearance="text"
-                        corner="pill"
                         size="small"
                         onClick={() => { setSettings(defaultSettings); setCopyStatus(""); }}
                     >

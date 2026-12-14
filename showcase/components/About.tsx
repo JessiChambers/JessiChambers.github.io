@@ -151,7 +151,6 @@ export function About() {
                             href="#/demos"
                             variant="royal-air"
                             edge="solid"
-                            corner="pill"
                         >
                             Explore the Demonstrations
                             <i

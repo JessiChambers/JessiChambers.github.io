@@ -8,6 +8,7 @@ import { ColorSystem } from "./pages/color-system/ColorSystem";
 import { Sandbox } from "./components/Sandbox";
 import { ResponsiveData } from "./pages/responsive-data/ResponsiveData";
 import { About } from "./components/About";
+import { NotFound } from "./components/NotFound";
 
 function App() {
     return (
@@ -23,7 +24,7 @@ function App() {
                     </Route>
                     <Route path="/about" element={<About />} />
                     <Route path="/sandbox" element={<Sandbox />} />
-                    <Route path="*" element={<h1>Page Not Found</h1>} />
+                    <Route path="*" element={<NotFound />} />
                 </Routes>
             </div>
             <Footer />

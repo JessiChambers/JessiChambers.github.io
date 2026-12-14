@@ -7,6 +7,7 @@ import { Demos } from "./components/Demos";
 import { ColorSystem } from "./pages/color-system/ColorSystem";
 import { Sandbox } from "./components/Sandbox";
 import { ResponsiveData } from "./pages/responsive-data/ResponsiveData";
+import { About } from "./components/About";
 
 function App() {
     return (
@@ -20,7 +21,7 @@ function App() {
                         <Route path="color-system" element={<ColorSystem />} />
                         <Route path="responsive-data" element={<ResponsiveData/>} />
                     </Route>
-                    <Route path="/about" element={<h1>About</h1>} />
+                    <Route path="/about" element={<About />} />
                     <Route path="/sandbox" element={<Sandbox />} />
                     <Route path="*" element={<h1>Page Not Found</h1>} />
                 </Routes>

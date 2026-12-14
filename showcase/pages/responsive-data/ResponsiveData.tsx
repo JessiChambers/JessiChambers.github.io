@@ -46,7 +46,7 @@ export function ResponsiveData() {
                                 aria-label="Data presentation"
                             >
                                 <Button
-                                    variant="royal"
+                                    variant="royal-air"
                                     appearance={presentation === "traditional"
                                         ? undefined
                                         : "text"}
@@ -75,7 +75,7 @@ export function ResponsiveData() {
                                 </Button>
 
                                 <Button
-                                    variant="royal"
+                                    variant="royal-air"
                                     appearance={presentation === "responsive"
                                         ? undefined
                                         : "text"}
@@ -103,7 +103,7 @@ export function ResponsiveData() {
                                 </Button>
 
                                 <Button
-                                    variant="royal"
+                                    variant="royal-air"
                                     appearance={presentation === "card"
                                         ? undefined
                                         : "text"}

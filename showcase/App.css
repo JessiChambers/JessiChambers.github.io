@@ -6,6 +6,8 @@
 @import "./styles/ThemeBuilder.css";
 @import "./styles/VariantPlayground.css";
 @import "./styles/PrismOverview.css";
+@import "./styles/ResponsiveData.css";
+@import "./styles/GemstoneResponsiveTable.css";
 @import "./styles/Footer.css";
 @import "./styles/Sandbox.css";
 

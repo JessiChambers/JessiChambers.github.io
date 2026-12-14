@@ -6,6 +6,7 @@ import { Navigate, Route, Routes } from "react-router";
 import { Demos } from "./components/Demos";
 import { ColorSystem } from "./pages/color-system/ColorSystem";
 import { Sandbox } from "./components/Sandbox";
+import { ResponsiveData } from "./pages/responsive-data/ResponsiveData";
 
 function App() {
     return (
@@ -17,7 +18,7 @@ function App() {
                     <Route path="/demos" element={<Demos />}>
                         <Route index element={<Navigate to="color-system" replace />} />
                         <Route path="color-system" element={<ColorSystem />} />
-                        <Route path="responsive-data" element={<h1>Responsive Data</h1>} />
+                        <Route path="responsive-data" element={<ResponsiveData/>} />
                     </Route>
                     <Route path="/about" element={<h1>About</h1>} />
                     <Route path="/sandbox" element={<Sandbox />} />

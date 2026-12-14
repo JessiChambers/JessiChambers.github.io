@@ -3,6 +3,7 @@ jc-main {
         display: flex;
         flex-direction: column;
         background-color: white;
+        overflow: hidden;
         
         border-width: var(--jc-style-border-width);
         border-style: var(--jc-style-border-style);
@@ -23,6 +24,8 @@ jc-main {
         
         .jc-card-body {
             flex: 1;
+            height: 100%;
+            overflow: hidden;
         }
 
         .jc-card-footer {

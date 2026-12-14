@@ -1,0 +1,340 @@
+jc-main {
+    .gemstone-responsive-table-wrapper {
+        container: gemstoneResponsiveTable / inline-size;
+        width: 100%;
+        flex: 1;
+        min-width: 0;
+        overflow: auto;
+
+        .jc-card {
+            height: 100%;
+        }
+    }
+
+    .gemstone-responsive-table {
+        width: 100%;
+        height: 100%;
+        table-layout: fixed;
+        border-collapse: collapse;
+        font-size: small;
+
+        th,
+        td {
+            padding: 0;
+            text-align: left;
+            border-bottom: 1px solid var(--jc-color-border-lt);
+        }
+
+        thead {
+            background-color: var(--jc-color-neutral-air);
+            font-weight: 600;
+        }
+
+        tbody tr:hover {
+            background-color: var(--jc-color-royal-air);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+    }
+    
+    .gemstone-record-grid {
+        position: relative;
+        display: grid;
+        
+        grid-template-areas:
+        "sku name variety color cut origin carats price quantity status";
+        
+        grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.5fr)
+        minmax(0, 1fr)
+        minmax(0, 1.5fr)
+        minmax(0, 1fr)
+        minmax(0, 1.25fr)
+        minmax(0, 0.85fr)
+        minmax(0, 1.15fr)
+        minmax(8ch, 0.85fr)
+        minmax(7rem, 1.25fr);
+        
+        align-items: center;
+        gap: 0.75em;
+        
+        margin: 0;
+        padding: 0.75em;
+        
+        > * {
+            min-width: 0;
+            overflow-wrap: break-word;
+        }
+        
+        .gemstone-record-grid {
+            .inventory-status {
+                max-width: 100%;
+                white-space: normal;
+                text-align: center;
+            }
+        }
+    }
+    
+    .gemstone-record-field-header,
+    .gemstone-record-field {
+        grid-area: attr(data-field type(<custom-ident>), '');
+    }
+    
+    .gemstone-record-field {
+        position: relative;
+
+        dt {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        dd {
+            margin: 0;
+        }
+
+        &[data-field="name"] {
+            font-weight: 600;
+        }
+
+        &:is(
+            [data-field="carats"],
+            [data-field="price"],
+            [data-field="quantity"]
+        ) {
+            font-variant-numeric: tabular-nums;
+        }
+    }
+
+    .gemstone-record-field-header {
+        .field-grouped-label {
+            display: none;
+        }
+    }
+
+    @container gemstoneResponsiveTable (max-width: 1050px) {
+        .gemstone-record-grid {
+            grid-template-columns:
+                minmax(0, 1.5fr)
+                minmax(0, 1.25fr)
+                minmax(0, 1fr)
+                minmax(0, 1fr)
+                minmax(0, 1fr)
+                minmax(7rem, 1fr);
+
+            row-gap: 0.375em;
+        }
+
+        thead .gemstone-record-grid {
+            grid-template-areas:
+                "name variety cut origin price quantity";
+        }
+
+        tbody .gemstone-record-grid {
+            grid-template-areas:
+                "name variety cut    origin price quantity"
+                "sku  color   carats origin price status";
+        }
+
+        .gemstone-record-field-header {
+            &:is(
+                [data-field="sku"],
+                [data-field="color"],
+                [data-field="carats"],
+                [data-field="status"]
+            ) {
+                display: none;
+            }
+
+            &:has(.field-grouped-label) {
+                .field-label {
+                    display: none;
+                }
+
+                .field-grouped-label {
+                    display: inline;
+                }
+            }
+        }
+
+        .gemstone-record-field {
+            &[data-field="name"] {
+                font-size: 1.125em;
+            }
+
+            &[data-field="sku"] {
+                font-size: 0.85em;
+                opacity: 0.75;
+            }
+
+            &:is(
+                [data-field="color"],
+                [data-field="carats"]
+            ) {
+                font-size: 0.9em;
+            }
+
+            &[data-field="price"] {
+                font-weight: 600;
+            }
+        }
+    }
+
+   @container gemstoneResponsiveTable (max-width: 650px) {
+        .gemstone-record-grid {
+            grid-template-columns:
+                minmax(0, 1.25fr)
+                minmax(0, 1.25fr)
+                minmax(0, 1fr)
+                minmax(0, 1fr);
+
+            row-gap: 0.375em;
+        }
+
+        thead .gemstone-record-grid {
+            grid-template-areas:
+                "name variety cut quantity";
+        }
+
+        tbody .gemstone-record-grid {
+            grid-template-areas:
+                "name variety cut    price"
+                "sku  color   carats quantity"
+                ".    origin  .      status";
+
+            align-items: start;
+        }
+
+        .gemstone-record-field-header {
+            &:is(
+                [data-field="origin"],
+                [data-field="price"]
+            ) {
+                display: none;
+            }
+        }
+
+        .gemstone-record-field {
+            &[data-field="origin"] {
+                font-size: 0.9em;
+            }
+        }
+    }
+
+    @container gemstoneResponsiveTable (max-width: 400px) {
+        .gemstone-responsive-table {
+            thead {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+        }
+
+        tbody .gemstone-record-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            grid-template-areas:
+                "name    price"
+                "sku     status"
+                "variety color"
+                "cut     carats"
+                "origin  quantity";
+
+            gap: 0.75em;
+        }
+
+        .gemstone-record-field {
+            &:not(:is(
+                [data-field="name"],
+                [data-field="sku"],
+                [data-field="price"],
+                [data-field="status"]
+            )) dt {
+                position: static;
+                width: auto;
+                height: auto;
+                overflow: visible;
+                clip-path: none;
+                white-space: normal;
+
+                font-size: 0.85em;
+                opacity: 0.5;
+            }
+
+            &:is(
+                [data-field="price"],
+                [data-field="status"]
+            ) {
+                text-align: right;
+            }
+        }
+
+        .gemstone-record-field {
+            &[data-field="name"] {
+                font-size: 1.25em;
+            }
+
+            &[data-field="price"] {
+                font-size: 1.125em;
+            }
+
+            dt {
+                font-weight: 500;
+            }
+        }
+
+        tbody .gemstone-record-grid {
+            padding-block: 1em;
+        }
+    }
+
+    @container gemstoneResponsiveTable (max-width: 240px) {
+    tbody .gemstone-record-grid {
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+            "name"
+            "sku"
+            "variety"
+            "color"
+            "cut"
+            "carats"
+            "origin"
+            "price"
+            "quantity"
+            "status";
+    }
+
+    .gemstone-record-field {
+        text-align: center;
+
+        &:is(
+            [data-field="price"],
+            [data-field="status"]
+        ) {
+            text-align: center;
+        }
+
+        &[data-field="price"] dt {
+            position: static;
+            width: auto;
+            height: auto;
+            overflow: visible;
+            clip-path: none;
+            white-space: normal;
+
+            font-size: 0.85em;
+            opacity: 0.75;
+        }
+    }
+}
+}

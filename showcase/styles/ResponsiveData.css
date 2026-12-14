@@ -11,12 +11,6 @@ jc-main {
             height: 100%;
             overflow: hidden;
         }
-        
-        .jc-card-header {
-            h2 {
-                margin: 0;
-            }
-        }
     }
     
     .gemstone-card-header {
@@ -24,10 +18,6 @@ jc-main {
         justify-content: space-between;
         width: 100%;
         gap: 1em;
-
-        h2 {
-            font-size: clamp(1em, 5vw, 1.5em);
-        }
     }
 
     .presentation-toggle {

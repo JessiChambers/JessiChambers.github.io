@@ -46,6 +46,14 @@ jc-main {
         align-items: flex-start;
         gap: 1rem;
         flex: 1;
-        overflow: hidden;
+        min-height: 0;
+        min-width: 0;
+
+        .jc-card-header {
+            h2 {
+                margin: 0;
+                font-size: clamp(1em, 5vw, 1.5em);
+            }
+        }
     }
 }

@@ -49,6 +49,12 @@ jc-main {
         border: 0;
     }
 
+    .flex-content {
+        flex: 1;
+        min-width: 0;
+        min-height: 0;
+    }
+
     @supports selector(::-webkit-scrollbar) {
         * {
             scrollbar-width: auto;

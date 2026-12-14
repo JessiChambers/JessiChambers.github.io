@@ -86,7 +86,7 @@ export function Pagination({
             </nav>
 
             <label className="pagination-page-size">
-                <span>Rows per page</span>
+                <span>Records per page</span>
 
                 <select
                     value={pageSize}

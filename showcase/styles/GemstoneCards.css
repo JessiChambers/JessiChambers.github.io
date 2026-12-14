@@ -1,0 +1,392 @@
+jc-main {
+    /* Collection */
+
+    .gemstone-cards-wrapper {
+        container: gemstoneCards / inline-size;
+
+        flex: 1;
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+        overflow: auto;
+    }
+
+    .gemstone-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75em;
+
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        > li {
+            flex-shrink: 0;
+            min-width: 0;
+        }
+
+        > li > .jc-card > .jc-card-body {
+            height: auto;
+            min-height: 0;
+        }
+    }
+
+    /* Primary Layout */
+
+    .gemstone-card-layout {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1.25fr)
+            minmax(0, 1.75fr)
+            minmax(0, 1.2fr);
+
+        grid-template-areas:
+            "identity details inventory";
+
+        align-items: stretch;
+        gap: 1em;
+        width: 100%;
+
+        > * {
+            min-width: 0;
+            overflow-wrap: break-word;
+        }
+    }
+
+    /* Identification */
+
+    .gemstone-card-identity {
+        grid-area: identity;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75em;
+    }
+
+    .gemstone-card-title {
+        display: flex;
+        align-items: center;
+        gap: 0.75em;
+        min-width: 0;
+
+        > i {
+            flex-shrink: 0;
+            font-size: xx-large;
+            color: var(--jc-color-royal);
+        }
+
+        > div {
+            min-width: 0;
+        }
+
+        h3 {
+            margin: 0;
+            font-size: large;
+        }
+    }
+
+    .gemstone-card-sku {
+        font-size: small;
+        opacity: 0.75;
+    }
+
+    .gemstone-card-origin {
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+
+        flex-shrink: 0;
+        max-width: 40%;
+        font-size: small;
+
+        > i {
+            flex-shrink: 0;
+        }
+    }
+
+    /* Characteristics */
+
+    .gemstone-card-details {
+        grid-area: details;
+
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-content: center;
+        gap: 1em;
+
+        margin: 0;
+        padding-inline: 1em;
+
+        border-inline: 1px solid var(--jc-color-border-lt);
+    }
+
+    .gemstone-card-detail-group {
+        min-width: 0;
+
+        dl {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0.25em;
+            margin: 0;
+
+            > div {
+                position: relative;
+                min-width: 0;
+            }
+        }
+
+        dt {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        dd {
+            margin: 0;
+        }
+    }
+
+    .gemstone-card-group-label {
+        display: block;
+        font-size: small;
+        opacity: 0.75;
+        margin-bottom: 0.375em;
+    }
+
+    /* Inventory */
+
+    .gemstone-card-inventory {
+        grid-area: inventory;
+
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+
+        grid-template-areas:
+            "quantity status"
+            "price    price";
+
+        align-content: center;
+        align-items: center;
+        justify-items: start;
+        gap: 0.5em;
+
+        .inventory-status {
+            grid-area: status;
+            justify-self: end;
+
+            max-width: 100%;
+            white-space: normal;
+            text-align: center;
+        }
+    }
+
+    .gemstone-card-price {
+        grid-area: price;
+        justify-self: end;
+
+        font-size: x-large;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--jc-color-royal-dk);
+    }
+
+    .gemstone-card-quantity {
+        grid-area: quantity;
+
+        font-size: small;
+        font-variant-numeric: tabular-nums;
+    }
+
+    @container gemstoneCards (max-width: 800px) {
+        .gemstone-card-layout {
+            grid-template-columns:
+                minmax(0, 4fr)
+                minmax(0, 6fr)
+                minmax(0, 3fr);
+        }
+
+        .gemstone-card-identity {
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .gemstone-card-origin {
+            max-width: 100%;
+        }
+
+        .gemstone-card-inventory {
+            grid-template-columns: minmax(0, 1fr);
+
+            grid-template-areas:
+                "status"
+                "quantity"
+                "price";
+
+            justify-items: end;
+            text-align: right;
+        }
+    }
+
+    @container gemstoneCards (max-width: 650px) {
+        .gemstone-card-layout {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            grid-template-areas:
+                "identity inventory"
+                "details  details";
+        }
+
+        .gemstone-card-identity {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+
+            padding-inline-end: 1em;
+            border-inline-end: 1px solid var(--jc-color-border-lt);
+        }
+
+        .gemstone-card-origin {
+            max-width: 40%;
+        }
+
+        .gemstone-card-inventory {
+            grid-template-columns: minmax(0, 1fr) auto;
+
+            grid-template-areas:
+                "quantity status"
+                "price    price";
+
+            justify-items: start;
+            text-align: left;
+        }
+
+        .gemstone-card-details {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            padding-inline: 0;
+            padding-block-start: 1em;
+
+            border-inline: none;
+            border-block-start: 1px solid var(--jc-color-border-lt);
+        }
+
+        .gemstone-card-detail-group {
+            &:first-child {
+                padding-inline-end: 1em;
+                border-inline-end: 1px solid var(--jc-color-border-lt);
+            }
+
+            dl {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.5em;
+            }
+        }
+    }
+
+    @container gemstoneCards (max-width: 500px) {
+        .gemstone-card-detail-group {
+            dl {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0.25em;
+            }
+        }
+
+        .gemstone-card-layout {
+            grid-template-columns: minmax(0, 1fr);
+
+            grid-template-areas:
+                "identity"
+                "details"
+                "inventory";
+        }
+
+        .gemstone-card-identity {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+
+            padding-inline-end: 0;
+            border-inline-end: none;
+        }
+
+        .gemstone-card-origin {
+            max-width: 40%;
+        }
+
+        .gemstone-card-inventory {
+            grid-template-columns: minmax(0, 1fr) auto;
+
+            grid-template-areas:
+                "status   price"
+                "quantity price";
+
+            justify-items: start;
+            text-align: left;
+
+            padding-block-start: 1em;
+            border-block-start: 1px solid var(--jc-color-border-lt);
+
+            .inventory-status {
+                justify-self: start;
+            }
+        }
+
+        .gemstone-card-title {
+            gap: 0.5em;
+
+            > i {
+                font-size: x-large;
+            }
+        }
+    }
+
+    @container gemstoneCards (max-width: 250px) {
+        .gemstone-card-identity {
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .gemstone-card-origin {
+            max-width: 100%;
+        }
+
+        .gemstone-card-details {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .gemstone-card-detail-group {
+            &:first-child {
+                padding-inline-end: 0;
+                border-inline-end: none;
+            }
+
+            dl {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        .gemstone-card-inventory {
+            grid-template-columns: minmax(0, 1fr);
+
+            grid-template-areas:
+                "status"
+                "quantity"
+                "price";
+
+            justify-items: end;
+            text-align: right;
+
+            .inventory-status {
+                justify-self: end;
+            }
+        }
+    }
+}

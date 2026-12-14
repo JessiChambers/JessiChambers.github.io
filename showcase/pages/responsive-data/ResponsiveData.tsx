@@ -5,6 +5,7 @@ import { GemstoneTable } from "./GemstoneTable";
 import { GemstoneResponsiveTable } from "./GemstoneResponsiveTable";
 import { gemstones } from "./data";
 import { Pagination } from "./Pagination";
+import { GemstoneCards } from "./GemstoneCards";
 
 type Presentation = "traditional" | "responsive" | "card";
 
@@ -140,7 +141,7 @@ export function ResponsiveData() {
                             <GemstoneResponsiveTable records={pageRecords} />
                         }
                         {presentation === "card" && 
-                            <h1>Cards</h1>
+                            <GemstoneCards records={pageRecords} />
                         }
                         <Pagination
                             totalRecords={gemstones.length}
